@@ -165,20 +165,24 @@ function footerHtml(): string {
 function subscribeHtml(): string {
   const feedUrl = `${SITE_URL}/blog/feed.xml`;
   const feedlyUrl = `https://feedly.com/i/subscription/feed/${encodeURIComponent(feedUrl)}`;
-  return `<aside class="subscribe-box" id="subscribe" aria-labelledby="subscribe-title">
-  <div>
-    <h2 id="subscribe-title"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.6" fill="currentColor"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg> Follow GlucoseDAO updates</h2>
-    <p>Subscribe to our RSS feed in any reader, follow in Feedly, or get email digests via Blogtrottr — no account or tracking required.</p>
-    <div class="subscribe-actions">
-      <a class="primary" href="/blog/feed.xml">RSS feed (XML)</a>
-      <a href="${esc(feedlyUrl)}" target="_blank" rel="noopener noreferrer">Follow on Feedly ↗</a>
-      <a href="https://blogtrottr.com/" target="_blank" rel="noopener noreferrer">Subscribe by email ↗</a>
+  return `<aside class="subscribe" id="subscribe" aria-labelledby="subscribe-title">
+  <h2 id="subscribe-title"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.6" fill="currentColor"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg> Subscribe</h2>
+  <p>Get new GlucoseDAO posts in your inbox or feed reader.</p>
+  <details>
+    <summary>Subscribe by email</summary>
+    <p>Copy this feed address:</p>
+    <div class="feed-copy-box">
+      <code>${esc(feedUrl)}</code>
+      <button type="button" class="copy-btn" data-copy-text="${esc(feedUrl)}">Copy</button>
     </div>
-  </div>
-  <div class="feed-url-box">
-    <label for="rss-url-code">Copy RSS feed URL</label>
-    <div class="feed-url-row">
-      <code id="rss-url-code">${esc(feedUrl)}</code>
+    <p>Paste it into <a href="https://blogtrottr.com/" target="_blank" rel="noopener noreferrer">Blogtrottr</a>, enter your email, and choose a delivery schedule.</p>
+    <p class="small">Blogtrottr manages your subscription. Its free plan includes ads.</p>
+  </details>
+  <a href="${esc(feedlyUrl)}" target="_blank" rel="noopener noreferrer">Follow on Feedly ↗</a>
+  <div class="feed-address">
+    <a href="/blog/feed.xml">RSS feed</a>
+    <div class="feed-copy-box">
+      <code>${esc(feedUrl)}</code>
       <button type="button" class="copy-btn" data-copy-text="${esc(feedUrl)}">Copy</button>
     </div>
   </div>
@@ -206,7 +210,7 @@ const blogClientScript = `<script>
       pills.forEach(x=>{x.classList.toggle('active',x===p);x.setAttribute('aria-pressed',String(x===p))});
       let shown=0;
       cards.forEach(c=>{const ok=f==='all'||c.getAttribute('data-group')===f;c.hidden=!ok;if(ok)shown++});
-      if(countEl)countEl.textContent=shown+(shown===1?' post':' posts');
+      if(countEl)countEl.textContent=f==='all'?(shown+' illustrated technical posts · newest first'):(shown+(shown===1?' post':' posts')+' in category');
     }));
   }
 })();
@@ -245,8 +249,8 @@ ${opts.published ? `<meta property="article:published_time" content="${esc(opts.
 <meta name="twitter:description" content="${esc(opts.description)}">
 <meta name="twitter:image" content="${esc(fullOgImg)}">
 <link rel="icon" href="/assets/glucose.jpeg">
-<link rel="stylesheet" href="/style.css?v=20261231-blog">
-<link rel="stylesheet" href="/blog.css?v=20261231-blog">
+<link rel="stylesheet" href="/style.css?v=20261231-feed">
+<link rel="stylesheet" href="/blog.css?v=20261231-feed">
 ${opts.jsonLd ? `<script type="application/ld+json">${opts.jsonLd}</script>` : ""}
 </head>
 <body>
@@ -312,79 +316,54 @@ function renderSection(section: Section): string {
 rmSync(BLOG_DIR, { recursive: true, force: true });
 mkdirSync(BLOG_DIR, { recursive: true });
 
-// 1. Build blog index page
-const [lead, ...rest] = posts;
+// 1. Build blog index page as a chronological single-column feed + sticky Subscribe sidebar
+const lead = posts[0];
 const indexBody = `
-<section class="blog-header">
-  <div class="wrap blog-header-grid">
-    <div>
-      <p class="eyebrow"><i></i> DEVELOPMENT BLOG · OPEN GLUCOSE SCIENCE</p>
-      <h1>Progress, models &amp; releases.</h1>
-      <p class="blog-intro">Technical deep dives on our glucose forecasting benchmarks, physiological what-if training, virtual T1D simulator, GlucoWatch Suite releases, and the Sugar-Sugar human study.</p>
-    </div>
-    <div class="blog-header-meta">
-      <a href="/blog/feed.xml">RSS Feed ↗</a>
-      <div>${posts.length} illustrated posts · Feb – Dec 2026</div>
-    </div>
+<section class="journal">
+  <div class="post-heading">
+    <h1>Development blog</h1>
+    <span>GlucoseDAO team · February – December 2026</span>
   </div>
-</section>
-
-<section class="wrap blog-featured" aria-label="Featured post">
-  <a class="featured-card" href="${postPath(lead.slug)}">
-    <div class="featured-thumb">
-      <img src="${esc(lead.image)}" alt="${esc(lead.alt)}" width="${lead.width}" height="${lead.height}" fetchpriority="high">
-    </div>
-    <div>
-      <div class="post-meta-line">
-        <span class="post-topic-pill">${esc(lead.topic)}</span>
-        <time datetime="${esc(lead.date)}">${esc(displayDate(lead.date))}</time>
-        <span>· ${readingMinutes(lead)} min read</span>
+  <div class="feed-layout">
+    ${subscribeHtml()}
+    <div class="feed-main">
+      <div class="feed-bar">
+        <p class="feed-summary" id="archive-count">${posts.length} illustrated technical posts · newest first</p>
+        <div class="filter-pills" role="group" aria-label="Filter feed by category">
+          <button type="button" class="active" aria-pressed="true" data-filter="all">All (${posts.length})</button>
+          <button type="button" aria-pressed="false" data-filter="ml">ML, Data &amp; Simulation</button>
+          <button type="button" aria-pressed="false" data-filter="app">GlucoWatch Suite</button>
+          <button type="button" aria-pressed="false" data-filter="community">Study &amp; Community</button>
+        </div>
       </div>
-      <h2>${esc(lead.title)}</h2>
-      <p>${esc(lead.lead)}</p>
-      <span class="read-more">Read the 2026 Year in Review →</span>
+      <ul class="post-list">
+        ${posts
+          .map((post, index) => {
+            const imgSrc = index === 0 ? post.image : thumbFor(post);
+            return `<li data-group="${topicGroup(post.topic)}">
+          <a href="${postPath(post.slug)}">
+            <div class="post-thumb">
+              <img src="${esc(imgSrc)}" alt="${esc(post.alt)}" width="${post.width}" height="${post.height}" loading="${
+                index === 0 ? "eager" : "lazy"
+              }">
+            </div>
+            <div class="post-meta-line">
+              <time datetime="${esc(post.date)}">${esc(displayDate(post.date))}</time>
+              <span>·</span>
+              <span class="post-topic-pill">${esc(post.topic)}</span>
+              <span>· ${readingMinutes(post)} min read</span>
+            </div>
+            <h2>${esc(post.title)}</h2>
+            <p>${esc(post.lead)}</p>
+            <span class="read-more">Read post →</span>
+          </a>
+        </li>`;
+          })
+          .join("\n")}
+      </ul>
+      <p class="archive-note">Posts are dated across 2026 to trace the chronological arc of GlucoseDAO's models, GlucoWatch Suite releases, and the Sugar-Sugar study. Earlier milestones were written up together in December 2026 so the full technical record stays easy to browse and cite.</p>
     </div>
-  </a>
-</section>
-
-<section class="wrap" aria-label="Milestone archive">
-  <div class="blog-filter-bar">
-    <div class="filter-pills" role="group" aria-label="Filter posts by category">
-      <button type="button" class="active" aria-pressed="true" data-filter="all">All milestones (${rest.length})</button>
-      <button type="button" aria-pressed="false" data-filter="ml">ML, Data &amp; Simulation</button>
-      <button type="button" aria-pressed="false" data-filter="app">GlucoWatch Suite</button>
-      <button type="button" aria-pressed="false" data-filter="community">Study &amp; Community</button>
-    </div>
-    <span class="archive-count" id="archive-count">${rest.length} posts</span>
   </div>
-  <ul class="post-list">
-    ${rest
-      .map((post) => {
-        const isChart = post.image.includes("azuga") || post.image.includes("report-overview");
-        return `<li class="post-card" data-group="${topicGroup(post.topic)}">
-      <a href="${postPath(post.slug)}">
-        <div class="post-thumb">
-          <img src="${esc(thumbFor(post))}" alt="${esc(post.alt)}" width="${post.width}" height="${post.height}" loading="lazy"${
-            isChart ? ' class="contain-chart"' : ""
-          }>
-        </div>
-        <div class="post-card-body">
-          <div class="post-meta-line">
-            <span class="post-topic-pill">${esc(post.topic)}</span>
-            <time datetime="${esc(post.date)}">${esc(displayDate(post.date))}</time>
-            <span>· ${readingMinutes(post)} min read</span>
-          </div>
-          <h3>${esc(post.title)}</h3>
-          <p>${esc(post.lead)}</p>
-          <span class="read-more">Read post →</span>
-        </div>
-      </a>
-    </li>`;
-      })
-      .join("\n")}
-  </ul>
-  <p class="archive-note">Dates mark 2026 development milestones across our repositories, releases, and studies. Earlier milestone posts were written up together in December 2026 so the full technical record stays easy to browse and cite.</p>
-  ${subscribeHtml()}
 </section>`;
 
 writeFileSync(
@@ -442,6 +421,13 @@ posts.forEach((post, idx) => {
     </div>
     <h1>${esc(post.title)}</h1>
     <p class="post-lead">${esc(post.lead)}</p>
+    ${
+      post.sections.length > 1
+        ? `<nav class="post-toc" aria-label="In this post"><span>In this post</span>${post.sections
+            .map((s) => `<a href="#${esc(s.id)}">${esc(s.heading)}</a>`)
+            .join("")}</nav>`
+        : ""
+    }
   </div>
 
   <figure class="post-hero-figure${isPortrait ? " portrait-figure" : ""}">

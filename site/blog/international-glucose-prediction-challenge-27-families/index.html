@@ -19,8 +19,8 @@
 <meta name="twitter:description" content="When the 2026 International Glucose Prediction Challenge closed on 5 October, GlucoseDAO finished 6th out of 31 teams worldwide at 16.03% mean error. Even more valuable than the rank were the four empirical lessons distilled from ~900 controlled experiments across 27 model families.">
 <meta name="twitter:image" content="https://glucosedao.github.io/assets/blog/model-families.webp">
 <link rel="icon" href="/assets/glucose.jpeg">
-<link rel="stylesheet" href="/style.css?v=20261231-blog">
-<link rel="stylesheet" href="/blog.css?v=20261231-blog">
+<link rel="stylesheet" href="/style.css?v=20261231-feed">
+<link rel="stylesheet" href="/blog.css?v=20261231-feed">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"6th of 31 teams in the International Glucose Prediction Challenge — and what 27 model families taught us","description":"When the 2026 International Glucose Prediction Challenge closed on 5 October, GlucoseDAO finished 6th out of 31 teams worldwide at 16.03% mean error. Even more valuable than the rank were the four empirical lessons distilled from ~900 controlled experiments across 27 model families.","image":"https://glucosedao.github.io/assets/blog/model-families.webp","datePublished":"2026-12-31","dateCreated":"2026-10-06","author":{"@type":"Organization","name":"GlucoseDAO","url":"https://glucosedao.github.io"},"publisher":{"@type":"Organization","name":"GlucoseDAO","url":"https://glucosedao.github.io"},"mainEntityOfPage":"https://glucosedao.github.io/blog/international-glucose-prediction-challenge-27-families/"}</script>
 </head>
 <body>
@@ -42,6 +42,7 @@
     </div>
     <h1>6th of 31 teams in the International Glucose Prediction Challenge — and what 27 model families taught us</h1>
     <p class="post-lead">When the 2026 International Glucose Prediction Challenge closed on 5 October, GlucoseDAO finished 6th out of 31 teams worldwide at 16.03% mean error. Even more valuable than the rank were the four empirical lessons distilled from ~900 controlled experiments across 27 model families.</p>
+    <nav class="post-toc" aria-label="In this post"><span>In this post</span><a href="#what-it-is">900 controlled experiments on an automated university GPU loop</a><a href="#four-lessons">The four lessons that held across 27 model families</a><a href="#where-to-use">Where to explore the public benchmarks and models</a></nav>
   </div>
 
   <figure class="post-hero-figure">
@@ -87,20 +88,24 @@
     <p class="post-colophon">Milestone dated <time datetime="2026-10-06">6 October 2026</time> · Published <time datetime="2026-12-31">31 December 2026</time> by the GlucoseDAO team.</p>
   </div>
 
-  <aside class="subscribe-box" id="subscribe" aria-labelledby="subscribe-title">
-  <div>
-    <h2 id="subscribe-title"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.6" fill="currentColor"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg> Follow GlucoseDAO updates</h2>
-    <p>Subscribe to our RSS feed in any reader, follow in Feedly, or get email digests via Blogtrottr — no account or tracking required.</p>
-    <div class="subscribe-actions">
-      <a class="primary" href="/blog/feed.xml">RSS feed (XML)</a>
-      <a href="https://feedly.com/i/subscription/feed/https%3A%2F%2Fglucosedao.github.io%2Fblog%2Ffeed.xml" target="_blank" rel="noopener noreferrer">Follow on Feedly ↗</a>
-      <a href="https://blogtrottr.com/" target="_blank" rel="noopener noreferrer">Subscribe by email ↗</a>
+  <aside class="subscribe" id="subscribe" aria-labelledby="subscribe-title">
+  <h2 id="subscribe-title"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.6" fill="currentColor"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg> Subscribe</h2>
+  <p>Get new GlucoseDAO posts in your inbox or feed reader.</p>
+  <details>
+    <summary>Subscribe by email</summary>
+    <p>Copy this feed address:</p>
+    <div class="feed-copy-box">
+      <code>https://glucosedao.github.io/blog/feed.xml</code>
+      <button type="button" class="copy-btn" data-copy-text="https://glucosedao.github.io/blog/feed.xml">Copy</button>
     </div>
-  </div>
-  <div class="feed-url-box">
-    <label for="rss-url-code">Copy RSS feed URL</label>
-    <div class="feed-url-row">
-      <code id="rss-url-code">https://glucosedao.github.io/blog/feed.xml</code>
+    <p>Paste it into <a href="https://blogtrottr.com/" target="_blank" rel="noopener noreferrer">Blogtrottr</a>, enter your email, and choose a delivery schedule.</p>
+    <p class="small">Blogtrottr manages your subscription. Its free plan includes ads.</p>
+  </details>
+  <a href="https://feedly.com/i/subscription/feed/https%3A%2F%2Fglucosedao.github.io%2Fblog%2Ffeed.xml" target="_blank" rel="noopener noreferrer">Follow on Feedly ↗</a>
+  <div class="feed-address">
+    <a href="/blog/feed.xml">RSS feed</a>
+    <div class="feed-copy-box">
+      <code>https://glucosedao.github.io/blog/feed.xml</code>
       <button type="button" class="copy-btn" data-copy-text="https://glucosedao.github.io/blog/feed.xml">Copy</button>
     </div>
   </div>
@@ -133,7 +138,7 @@
       pills.forEach(x=>{x.classList.toggle('active',x===p);x.setAttribute('aria-pressed',String(x===p))});
       let shown=0;
       cards.forEach(c=>{const ok=f==='all'||c.getAttribute('data-group')===f;c.hidden=!ok;if(ok)shown++});
-      if(countEl)countEl.textContent=shown+(shown===1?' post':' posts');
+      if(countEl)countEl.textContent=f==='all'?(shown+' illustrated technical posts · newest first'):(shown+(shown===1?' post':' posts')+' in category');
     }));
   }
 })();
