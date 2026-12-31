@@ -5,7 +5,7 @@
     "published": "2026-12-31",
     "topic": "Year in Review · New Year 2027",
     "title": "GlucoseDAO in 2026: 52 app releases, 900 forecasting experiments, four ATTD abstracts — and what we are building for 2027",
-    "lead": "In 2026 GlucoseDAO moved from early scripts and baselines to a full open-source stack for glucose science: a reproducible F-Droid phone and watch suite, 18.0% zero-shot MARD on an unseen clinical pump study, physiologically consistent what-if forecasters, a GPU type-1 diabetes simulator, and four accepted abstracts at ATTD 2027. Here is our compact map of the year, with links to the deep-dive posts behind every milestone.",
+    "lead": "GlucoseDAO is led by founder Livia Zaharia, who lives with type 1 diabetes and tests our apps, data tools, and models on her own daily life — we are practitioners doing open research, not distant clinical researchers watching people through Zoom. In 2026 we moved from early scripts to a reproducible F-Droid phone and watch suite (52 releases), 18.0% zero-shot MARD on an unseen clinical pump study, physiologically consistent what-if forecasters, a GPU T1D simulator, and four accepted ATTD 2027 abstracts.",
     "image": "/assets/blog/2026-in-review.webp",
     "ogImage": "/assets/blog/2026-in-review-og.jpg",
     "width": 1200,
@@ -17,8 +17,8 @@
         "id": "year-in-numbers",
         "heading": "The year in numbers",
         "paragraphs": [
-          "Most glucose forecasting projects publish a model and a single score. Our goal in 2026 was to build and publish every layer around it — how messy CGM exports become audited 5-minute grids, how virtual people are simulated, how 27 model families compare under one strict protocol, how human intuition compares against AI, and how a model actually runs offline on a person's phone and watch.",
-          "Because we spent the year shipping code, training models, and writing papers rather than writing news updates, we backfilled twelve deep-dive posts across our 2026 milestones. This New Year summary ties them together without squeezing a year of technical detail onto one page."
+          "Most glucose forecasting projects are built at a distance — clinical or ML groups observing people with diabetes through retrospective exports or Zoom interviews, publishing a model and a single score. GlucoseDAO works from the opposite direction. Our work is driven by founder **Livia Zaharia**, who lives with type 1 diabetes and tests every layer herself: publishing six years of her own pre-pump records and her 2026 pump months openly on Hugging Face, running GlucoPhone and GlucoWatch on her own Dexcom and Medtronic pump every day (including on mountain trail runs), and holding our forecasters to her own hardest real-life days.",
+          "Because we are practitioners doing research rather than observers looking in from outside, we published every layer around the models — how messy CGM exports become audited 5-minute grids, how virtual people are simulated, how 27 model families compare under one strict protocol, how human intuition compares against AI, and how a model actually runs offline on a person's phone and watch. We backfilled twelve deep-dive posts across our 2026 milestones so this New Year summary can stay focused and link straight to the details."
         ],
         "table": {
           "caption": "GlucoseDAO open-science output counted at the end of December 2026 (GitHub, Hugging Face, and Sugar-Sugar dashboard)",
@@ -477,7 +477,7 @@
         "bullets": [
           "**84% closed-loop pump rows:** Automated insulin delivery systems increase insulin automatically as glucose climbs, masking the pure effect of carbohydrates.",
           "**Massive under-logging of carbs:** 36% of MetaboNet participants never log a carbohydrate at all, five constituent studies have no carb column, and roughly **46% of meal-like rises** carry no carb entry (rising to **71%** in Livia's pump months).",
-          "**Logged meals arrive with boluses — often late:** When a person *does* enter carbs, a bolus almost always accompanies it (and two of three logged meals in Livia's record were entered after glucose had already started rising). A model trained strictly on observed error learns \"a carb entry means insulin is coming and glucose will soon flatten or drop.\""
+          "**Logged meals arrive with boluses — often late (seen from lived experience):** Because GlucoseDAO is driven by founder Livia Zaharia, who lives with type 1 diabetes and tests these models against her own pump records, we did not have to guess why carb logs look this way from a distant clinic screen or Zoom interview. Her own records showed the reality from the inside: most boluses carry no carb entry, and two of three logged meals are entered *after* glucose has already started rising. A model trained strictly on observed error learns \"a carb entry means insulin is coming and glucose will soon flatten or drop.\""
         ]
       },
       {
@@ -537,7 +537,7 @@
         "id": "what-it-is",
         "heading": "Seeing the full day on one timeline — not scattered across four apps",
         "paragraphs": [
-          "People managing glucose alongside serious training usually have to jump between a CGM app, a pump cloud portal, a sports watch platform, and spreadsheets before a clinic visit. Our mid-October GlucoPhone releases unified those streams locally on the phone — with **no Strava login, no cloud aggregation server, and no data leaving the device**."
+          "People managing type 1 diabetes alongside endurance training usually have to jump between a CGM app, a pump cloud portal, a sports watch platform, and spreadsheets before a clinic visit. Because our founder Livia Zaharia lives with type 1 diabetes and daily-drives GlucoPhone herself, we built these features directly around real-world friction — unifying those streams locally on the phone with **no Strava login, no cloud aggregation server, and no data leaving the device**."
         ],
         "bullets": [
           "**Medtronic CareLink pump context:** Displays delivered boluses, temporary basal changes, and dual-wave boluses directly on the glucose chart, merging meals logged on the phone with pump carbohydrate entries.",
@@ -646,7 +646,7 @@
         "id": "what-it-is",
         "heading": "Three architectural rules that shaped GlucoWatch Suite",
         "paragraphs": [
-          "GlucoWatch began in September as a minimalist Wear OS watch app and quickly grew into a two-device suite: **GlucoPhone** (Android 10+) and **GlucoWatch** (Wear OS 4+, including a native watch face, five complications, and three tiles sized for every round Galaxy Watch from Watch6 onward).",
+          "GlucoWatch began in September as a minimalist Wear OS watch app and quickly grew into a two-device suite: **GlucoPhone** (Android 10+) and **GlucoWatch** (Wear OS 4+, including a native watch face, five complications, and three tiles sized for every round Galaxy Watch from Watch6 onward). Unlike academic prototypes built by distant researchers observing patients over Zoom, every screen and sync rule is shaped and daily-tested by founder **Livia Zaharia**, who lives with type 1 diabetes and runs the suite on her own CGM and pump.",
           "Three non-negotiable engineering rules guided the suite from `v0.1.2` forward:"
         ],
         "bullets": [
@@ -815,7 +815,7 @@
         ],
         "bullets": [
           "**Silent bugs caught before training:** Our audits caught **11 long-acting insulin doses logged as rapid boluses** in Livia's pre-pump injection years (which would have taught a model that huge boluses do nothing), **series containing zero glucose readings** that naive fills would have fabricated as zeros, and **1,228 MetaboNet participants** sitting in seven DUA-restricted studies outside the public files.",
-          "**Public personal datasets with consent:** Livia Zaharia published her own pre-pump years (`livia-prepump-public`, 556,615 rows across 2019–2025) and later her 2026 pump months (`livia-dexcom-g6-minimed-720g-public`, 26,420 rows) on Hugging Face so any researcher can benchmark against real daily life."
+          "**Public personal datasets from lived practice:** Rather than relying solely on sanitized retrospective cohorts, founder Livia Zaharia — who lives with type 1 diabetes and drives the project's testing firsthand — published her own pre-pump years (`livia-prepump-public`, 556,615 rows across 2019–2025) and her 2026 pump months (`livia-dexcom-g6-minimed-720g-public`, 26,420 rows) openly on Hugging Face so every pipeline and forecaster gets tested on real daily life."
         ],
         "figure": {
           "src": "/assets/blog/datasets.webp",
