@@ -19,8 +19,8 @@
 <meta name="twitter:description" content="Chronological technical posts on GlucoseDAO forecasting models, physiological what-if training, glucose_synthetic, GlucoWatch Suite releases, and the Sugar-Sugar study.">
 <meta name="twitter:image" content="https://glucosedao.github.io/assets/blog/2026-in-review-og.jpg">
 <link rel="icon" href="/assets/glucose.jpeg">
-<link rel="stylesheet" href="/style.css?v=20261231-feed">
-<link rel="stylesheet" href="/blog.css?v=20261231-feed">
+<link rel="stylesheet" href="/style.css?v=20261231-feed2">
+<link rel="stylesheet" href="/blog.css?v=20261231-feed2">
 
 </head>
 <body>
@@ -32,7 +32,8 @@
     <span>GlucoseDAO team · February – December 2026</span>
   </div>
   <div class="feed-layout">
-    <aside class="subscribe" id="subscribe" aria-labelledby="subscribe-title">
+    <div class="feed-sidebar">
+      <aside class="subscribe" id="subscribe" aria-labelledby="subscribe-title">
   <h2 id="subscribe-title"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.6" fill="currentColor"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg> Subscribe</h2>
   <p>Get new GlucoseDAO posts in your inbox or feed reader.</p>
   <details>
@@ -54,6 +55,16 @@
     </div>
   </div>
 </aside>
+      <aside class="recent-sidebar" aria-label="Latest posts">
+  <h3>Latest highlights</h3>
+  <ul>
+    <li><a href="/blog/2026-in-review-and-2027-resolutions/"><time datetime="2026-12-31">31 December 2026</time>GlucoseDAO in 2026: 52 app releases, 900 forecasting experiments, four ATTD abstracts — and what we are building for 2027</a></li>
+<li><a href="/blog/glucowatch-v0152-citizen-trials-and-interim-sugar-sugar/"><time datetime="2026-12-27">27 December 2026</time>52 releases of GlucoWatch Suite, distributed citizen trials, and interim Sugar-Sugar results</a></li>
+<li><a href="/blog/on-device-health-models-and-honest-benchmarks/"><time datetime="2026-12-20">20 December 2026</time>Beyond glucose: benchmarking on-device food, pulse, face-age, and exercise models against the &quot;free answer&quot;</a></li>
+<li><a href="/blog/from-glucose-to-genomes-kronlstm-and-krongenome/"><time datetime="2026-12-08">8 December 2026</time>From glucose to genomes: 18.0% MARD with streaming KronLSTM, upstream PRs, and the KronGenome spin-off</a></li>
+  </ul>
+</aside>
+    </div>
     <div class="feed-main">
       <div class="feed-bar">
         <p class="feed-summary" id="archive-count">13 illustrated technical posts · newest first</p>
@@ -65,12 +76,13 @@
         </div>
       </div>
       <ul class="post-list">
-        <li data-group="overview">
+        <li data-group="overview" class="is-recent">
           <a href="/blog/2026-in-review-and-2027-resolutions/">
             <div class="post-thumb">
               <img src="/assets/blog/2026-in-review.webp" alt="GlucoseDAO 2026 year in review cover card showing 52 GlucoWatch Suite releases, 18.0% MARD on the unseen iLet study, ~900 controlled forecasting experiments, 4 of 4 ATTD 2027 abstracts accepted, alongside GlucoPhone and GlucoWatch screens." width="1200" height="630" loading="eager">
             </div>
             <div class="post-meta-line">
+              <span class="post-badge-latest">New Year · Latest</span>
               <time datetime="2026-12-31">31 December 2026</time>
               <span>·</span>
               <span class="post-topic-pill">Year in Review · New Year 2027</span>
@@ -81,12 +93,13 @@
             <span class="read-more">Read post →</span>
           </a>
         </li>
-<li data-group="app">
+<li data-group="app" class="is-recent">
           <a href="/blog/glucowatch-v0152-citizen-trials-and-interim-sugar-sugar/">
             <div class="post-thumb">
               <img src="/assets/blog/thumbs/glucowatch-v0152-citizen-trials-and-interim-sugar-sugar.webp" alt="Horizontal bar chart of the 26 December 2026 Sugar-Sugar study interim results showing mean absolute error over the hidden next hour: KronSugar 13.9 mg/dL, SugarOne 14.4, Sugarstral 14.6, CitricSugar 15.3, Persistence 17.3, SugarOne R.28 21.6, People 22.8, and Straight-line trend 26.5." width="1600" height="880" loading="lazy">
             </div>
             <div class="post-meta-line">
+              <span class="post-badge-latest">Recent</span>
               <time datetime="2026-12-27">27 December 2026</time>
               <span>·</span>
               <span class="post-topic-pill">GlucoWatch Suite &amp; Study</span>
@@ -97,12 +110,13 @@
             <span class="read-more">Read post →</span>
           </a>
         </li>
-<li data-group="ml">
+<li data-group="ml" class="is-recent">
           <a href="/blog/on-device-health-models-and-honest-benchmarks/">
             <div class="post-thumb">
               <img src="/assets/blog/thumbs/on-device-health-models-and-honest-benchmarks.webp" alt="Dot plot showing every published GlucoseDAO on-device model&#39;s error as a fraction of the free answer on an unseen dataset: selfie rPPG 2.9x better, face-age DINOv3 and MiVOLO 2.8x better, facial expression 2.4x better, finger camera PPG 2.4x better, food carbohydrates 1.8x better, and wrist exercise 1.2x better." width="1600" height="944" loading="lazy">
             </div>
             <div class="post-meta-line">
+              <span class="post-badge-latest">Recent</span>
               <time datetime="2026-12-20">20 December 2026</time>
               <span>·</span>
               <span class="post-topic-pill">On-Device ML</span>
@@ -119,6 +133,7 @@
               <img src="/assets/blog/thumbs/from-glucose-to-genomes-kronlstm-and-krongenome.webp" alt="Heatmap table comparing forecast error (30 to 120 min MARD) across four real datasets — iLet study, MetaboNet test, Livia pre-pump, and Livia pump — for KronSugar-WhatIf, KronSugar-Physio, and the public October planned-bolus KronLSTM model." width="1600" height="736" loading="lazy">
             </div>
             <div class="post-meta-line">
+              
               <time datetime="2026-12-08">8 December 2026</time>
               <span>·</span>
               <span class="post-topic-pill">Open-Source ML &amp; Spin-off</span>
@@ -135,6 +150,7 @@
               <img src="/assets/blog/thumbs/glucose-synthetic-gpu-t1d-simulator.webp" alt="Infographic of the glucose_synthetic simulator showing 96.5M five-minute rows, 1,198 simulated histories (471 full year), 38.5 vs 38.1 mg/dL per unit insulin sensitivity match, 9 realism checks passed, and bar chart showing iLet MARD dropping from 20.1% to 18.9% at 10% real data and 18.2% to 18.0% at full data." width="1600" height="1216" loading="lazy">
             </div>
             <div class="post-meta-line">
+              
               <time datetime="2026-11-18">18 November 2026</time>
               <span>·</span>
               <span class="post-topic-pill">Simulation &amp; ML</span>
@@ -151,6 +167,7 @@
               <img src="/assets/blog/thumbs/glucowatch-on-fdroid-and-on-device-onnx.webp" alt="GlucoPhone meal and insulin logging screen beside dark GlucoWatch face and light Wear OS tile, summarizing the on-device ONNX stack, Koopman wrist model, and F-Droid reproducible build." width="1600" height="900" loading="lazy">
             </div>
             <div class="post-meta-line">
+              
               <time datetime="2026-11-01">1 November 2026</time>
               <span>·</span>
               <span class="post-topic-pill">GlucoWatch Suite</span>
@@ -167,6 +184,7 @@
               <img src="/assets/blog/thumbs/teaching-glucose-forecasters-physiology.webp" alt="Four-step diagram and bar chart showing how physiological training fixes glucose forecasters: an accurate model without physiology changes by only +1 mg/dL for a 60 g meal, whereas physiologically trained KronSugar models raise the 2-hour forecast by +54 to +64 mg/dL and lower it by −21 to −33 mg/dL for a 6 U bolus." width="1600" height="1344" loading="lazy">
             </div>
             <div class="post-meta-line">
+              
               <time datetime="2026-10-25">25 October 2026</time>
               <span>·</span>
               <span class="post-topic-pill">ML &amp; Physiology</span>
@@ -183,6 +201,7 @@
               <img src="/assets/blog/thumbs/glucophone-activity-reports-and-pump-context.webp" alt="Real GlucoPhone activity report generated for the Azuga 21k trail run on 17 October 2026, showing 21.88 km distance, 5h 48m duration, 69 glucose readings, heart rate, estimated grade-adjusted pace, elevation profile, and clearly labelled calculated basal insulin." width="730" height="926" loading="lazy">
             </div>
             <div class="post-meta-line">
+              
               <time datetime="2026-10-19">19 October 2026</time>
               <span>·</span>
               <span class="post-topic-pill">GlucoWatch Suite</span>
@@ -199,6 +218,7 @@
               <img src="/assets/blog/thumbs/international-glucose-prediction-challenge-27-families.webp" alt="Diagram grouping the 27 glucose forecasting model families tested by GlucoseDAO into five categories — Transformers, Foundation models, Recurrent, Self-supervised JEPA, and MLP/others — alongside the four lessons that held across them." width="1600" height="1120" loading="lazy">
             </div>
             <div class="post-meta-line">
+              
               <time datetime="2026-10-06">6 October 2026</time>
               <span>·</span>
               <span class="post-topic-pill">ML &amp; Benchmarks</span>
@@ -215,6 +235,7 @@
               <img src="/assets/blog/thumbs/glucowatch-and-glucophone-launch.webp" alt="GlucoPhone Android Today screen beside four GlucoWatch Wear OS circular watch faces and tiles showing glucose curve, trend arrow, basal bars, and 30-minute forecast using synthetic demo data." width="1600" height="900" loading="lazy">
             </div>
             <div class="post-meta-line">
+              
               <time datetime="2026-09-23">23 September 2026</time>
               <span>·</span>
               <span class="post-topic-pill">GlucoWatch Suite</span>
@@ -231,6 +252,7 @@
               <img src="/assets/blog/thumbs/spring-summer-talks-and-eu-conexus-award.webp" alt="Livia Zaharia presenting GlucoseDAO on stage to an audience of researchers and builders." width="1247" height="691" loading="lazy">
             </div>
             <div class="post-meta-line">
+              
               <time datetime="2026-07-20">20 July 2026</time>
               <span>·</span>
               <span class="post-topic-pill">Community &amp; Recognition</span>
@@ -247,6 +269,7 @@
               <img src="/assets/blog/thumbs/sugar-sugar-human-vs-ai-study.webp" alt="The Sugar-Sugar web game interface showing two to three hours of known real glucose history in blue and the shaded next-hour prediction zone where players draw their forecast." width="1265" height="712" loading="lazy">
             </div>
             <div class="post-meta-line">
+              
               <time datetime="2026-03-14">14 March 2026</time>
               <span>·</span>
               <span class="post-topic-pill">Citizen Science &amp; Study</span>
@@ -263,6 +286,7 @@
               <img src="/assets/blog/thumbs/public-forecasting-pipeline-and-cgm-data-tools.webp" alt="Flow diagram showing how raw CGM exports from MetaboNet, iLet, AI-READI, Livia&#39;s devices, Gluroo, and simulation pass through open converters onto one checked 5-minute grid with leakage certificates and audit checks." width="1600" height="1088" loading="lazy">
             </div>
             <div class="post-meta-line">
+              
               <time datetime="2026-02-18">18 February 2026</time>
               <span>·</span>
               <span class="post-topic-pill">Data &amp; Open Baselines</span>

@@ -78,7 +78,13 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
   year: "numeric",
   timeZone: "UTC",
 });
+const shortDateFormatter = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
 const displayDate = (iso: string) => dateFormatter.format(new Date(iso + "T00:00:00Z"));
+const shortDate = (iso: string) => shortDateFormatter.format(new Date(iso + "T00:00:00Z"));
 const postPath = (slug: string) => `/blog/${slug}/`;
 
 function esc(str: string): string {
@@ -249,8 +255,8 @@ ${opts.published ? `<meta property="article:published_time" content="${esc(opts.
 <meta name="twitter:description" content="${esc(opts.description)}">
 <meta name="twitter:image" content="${esc(fullOgImg)}">
 <link rel="icon" href="/assets/glucose.jpeg">
-<link rel="stylesheet" href="/style.css?v=20261231-feed">
-<link rel="stylesheet" href="/blog.css?v=20261231-feed">
+<link rel="stylesheet" href="/style.css?v=20261231-feed2">
+<link rel="stylesheet" href="/blog.css?v=20261231-feed2">
 ${opts.jsonLd ? `<script type="application/ld+json">${opts.jsonLd}</script>` : ""}
 </head>
 <body>
@@ -316,8 +322,23 @@ function renderSection(section: Section): string {
 rmSync(BLOG_DIR, { recursive: true, force: true });
 mkdirSync(BLOG_DIR, { recursive: true });
 
-// 1. Build blog index page as a chronological single-column feed + sticky Subscribe sidebar
+// 1. Build blog index page as a chronological single-column feed + sticky Subscribe & Latest sidebar
 const lead = posts[0];
+const recentSidebar = `<aside class="recent-sidebar" aria-label="Latest posts">
+  <h3>Latest highlights</h3>
+  <ul>
+    ${posts
+      .slice(0, 4)
+      .map(
+        (p) =>
+          `<li><a href="${postPath(p.slug)}"><time datetime="${esc(p.date)}">${esc(displayDate(p.date))}</time>${esc(
+            p.title,
+          )}</a></li>`,
+      )
+      .join("\n")}
+  </ul>
+</aside>`;
+
 const indexBody = `
 <section class="journal">
   <div class="post-heading">
@@ -325,7 +346,10 @@ const indexBody = `
     <span>GlucoseDAO team · February – December 2026</span>
   </div>
   <div class="feed-layout">
-    ${subscribeHtml()}
+    <div class="feed-sidebar">
+      ${subscribeHtml()}
+      ${recentSidebar}
+    </div>
     <div class="feed-main">
       <div class="feed-bar">
         <p class="feed-summary" id="archive-count">${posts.length} illustrated technical posts · newest first</p>
@@ -340,7 +364,8 @@ const indexBody = `
         ${posts
           .map((post, index) => {
             const imgSrc = index === 0 ? post.image : thumbFor(post);
-            return `<li data-group="${topicGroup(post.topic)}">
+            const isRecent = index < 3;
+            return `<li data-group="${topicGroup(post.topic)}"${isRecent ? ' class="is-recent"' : ""}>
           <a href="${postPath(post.slug)}">
             <div class="post-thumb">
               <img src="${esc(imgSrc)}" alt="${esc(post.alt)}" width="${post.width}" height="${post.height}" loading="${
@@ -348,6 +373,7 @@ const indexBody = `
               }">
             </div>
             <div class="post-meta-line">
+              ${index === 0 ? '<span class="post-badge-latest">New Year · Latest</span>' : isRecent ? '<span class="post-badge-latest">Recent</span>' : ""}
               <time datetime="${esc(post.date)}">${esc(displayDate(post.date))}</time>
               <span>·</span>
               <span class="post-topic-pill">${esc(post.topic)}</span>
@@ -537,9 +563,26 @@ ${rssItems}
 `;
 writeFileSync(join(BLOG_DIR, "feed.xml"), rssXml);
 
-// 4. Sync "Latest from the blog" strip into site/index.html
+// 4. Sync hero "Latest from the blog" headlines + full 3-card strip into site/index.html
 const INDEX_HTML = join(SITE_DIR, "index.html");
-const indexContent = readFileSync(INDEX_HTML, "utf8");
+let indexContent = readFileSync(INDEX_HTML, "utf8");
+
+const heroList = posts
+  .slice(0, 4)
+  .map(
+    (p) =>
+      `<li><a href="${postPath(p.slug)}"><time datetime="${esc(p.date)}">${esc(shortDate(p.date))}</time><span>${esc(
+        p.title,
+      )}</span></a></li>`,
+  )
+  .join("");
+const heroUpdates = `<!-- BLOG_HERO_START --><div class="hero-updates" aria-labelledby="hero-latest-title"><div class="hero-updates-head"><a id="hero-latest-title" href="/blog/">Latest from the blog →</a></div><ul>${heroList}</ul></div><!-- BLOG_HERO_END -->`;
+const heroMarkerRe = /<!-- BLOG_HERO_START -->[\s\S]*?<!-- BLOG_HERO_END -->/;
+if (!heroMarkerRe.test(indexContent)) {
+  throw new Error("Missing BLOG_HERO_START / BLOG_HERO_END markers in site/index.html");
+}
+indexContent = indexContent.replace(heroMarkerRe, heroUpdates);
+
 const latestCards = posts
   .slice(0, 3)
   .map(
