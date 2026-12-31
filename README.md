@@ -4,10 +4,17 @@ Live website: https://glucosedao.github.io/
 
 The current website is a buildless static site in `site/`:
 
-- `index.html`: content and layout
-- `style.css`: responsive styling and molecular illustration presentation
+- `index.html`: content and layout (includes an auto-synced "Latest from the blog" strip)
+- `style.css` and `blog.css`: responsive styling for the landing page and development blog
 - `script.js`: forecast horizon selector and compact navigation
-- `assets/`: logo, application and study screenshots, team portraits and video thumbnails
+- `blog/`: generated chronological blog index (`index.html`), permanent post pages (`<slug>/index.html`), and RSS 2.0 feed (`feed.xml`)
+- `assets/`: logo, application and study screenshots, team portraits, video thumbnails, and optimized WebP/JPEG blog visuals (`assets/blog/`)
+
+To edit or add a blog post, update `src/blog/posts.json` and run:
+
+```bash
+bun run blog:build && bun run blog:check
+```
 
 To preview locally, run `python3 -m http.server 4173 --directory site` and open http://localhost:4173/.
 

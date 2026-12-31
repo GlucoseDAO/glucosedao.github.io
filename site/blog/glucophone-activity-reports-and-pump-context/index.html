@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f4ef">
+<title>Real-world sports and doctor reports in GlucoPhone: aligning CGM, heart rate, pace, elevation, and pump insulin · GlucoseDAO</title>
+<meta name="description" content="Endurance exercise is one of the hardest real-world settings for glucose management. In mid-October we added Medtronic CareLink pump overlays, Health Connect vitals, account-free Strava/FIT/GPX/TCX workout imports, and printable 1–90 day PDF and CSV doctor reports — put straight to the test on a real 21.88 km Azuga trail run.">
+<link rel="canonical" href="https://glucosedao.github.io/blog/glucophone-activity-reports-and-pump-context/">
+<link rel="alternate" type="application/rss+xml" title="GlucoseDAO Development Blog" href="/blog/feed.xml">
+<meta property="og:site_name" content="GlucoseDAO">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Real-world sports and doctor reports in GlucoPhone: aligning CGM, heart rate, pace, elevation, and pump insulin · GlucoseDAO">
+<meta property="og:description" content="Endurance exercise is one of the hardest real-world settings for glucose management. In mid-October we added Medtronic CareLink pump overlays, Health Connect vitals, account-free Strava/FIT/GPX/TCX workout imports, and printable 1–90 day PDF and CSV doctor reports — put straight to the test on a real 21.88 km Azuga trail run.">
+<meta property="og:url" content="https://glucosedao.github.io/blog/glucophone-activity-reports-and-pump-context/">
+<meta property="og:image" content="https://glucosedao.github.io/assets/blog/azuga-run-report.webp">
+<meta property="article:published_time" content="2026-12-31">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Real-world sports and doctor reports in GlucoPhone: aligning CGM, heart rate, pace, elevation, and pump insulin · GlucoseDAO">
+<meta name="twitter:description" content="Endurance exercise is one of the hardest real-world settings for glucose management. In mid-October we added Medtronic CareLink pump overlays, Health Connect vitals, account-free Strava/FIT/GPX/TCX workout imports, and printable 1–90 day PDF and CSV doctor reports — put straight to the test on a real 21.88 km Azuga trail run.">
+<meta name="twitter:image" content="https://glucosedao.github.io/assets/blog/azuga-run-report.webp">
+<link rel="icon" href="/assets/glucose.jpeg">
+<link rel="stylesheet" href="/style.css?v=20261231-blog">
+<link rel="stylesheet" href="/blog.css?v=20261231-blog">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Real-world sports and doctor reports in GlucoPhone: aligning CGM, heart rate, pace, elevation, and pump insulin","description":"Endurance exercise is one of the hardest real-world settings for glucose management. In mid-October we added Medtronic CareLink pump overlays, Health Connect vitals, account-free Strava/FIT/GPX/TCX workout imports, and printable 1–90 day PDF and CSV doctor reports — put straight to the test on a real 21.88 km Azuga trail run.","image":"https://glucosedao.github.io/assets/blog/azuga-run-report.webp","datePublished":"2026-12-31","dateCreated":"2026-10-19","author":{"@type":"Organization","name":"GlucoseDAO","url":"https://glucosedao.github.io"},"publisher":{"@type":"Organization","name":"GlucoseDAO","url":"https://glucosedao.github.io"},"mainEntityOfPage":"https://glucosedao.github.io/blog/glucophone-activity-reports-and-pump-context/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/" aria-label="GlucoseDAO home"><img src="/assets/glucose.jpeg" alt="" width="40" height="40">Glucose<span>DAO</span></a><nav aria-label="Main navigation"><a href="/#study">Sugar Sugar</a><a href="/#research">Research</a><a href="/#app">Get the app</a><a href="/blog/" aria-current="page" style="color:var(--red);font-weight:600">Blog</a><a href="/#team">Team</a><a href="https://github.com/GlucoseDAO/" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.youtube.com/@GlucoseDao" target="_blank" rel="noopener">Videos ↗</a></nav><a class="nav-cta" href="/#join">Get involved <span>↗</span></a><button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button></header>
+<main id="main">
+<article class="post-article">
+  <div class="post-topbar">
+    <a href="/blog/">← All blog posts</a>
+    <div class="post-topbar-actions">
+      <a href="#subscribe">Subscribe (RSS)</a>
+      <button type="button" class="copy-btn" data-copy-text="https://glucosedao.github.io/blog/glucophone-activity-reports-and-pump-context/">Copy link</button>
+    </div>
+  </div>
+  <div class="post-header">
+    <div class="post-meta-line">
+      <span class="post-topic-pill">GlucoWatch Suite</span>
+      <time datetime="2026-10-19">19 October 2026</time>
+      <span>· 2 min read</span>
+    </div>
+    <h1>Real-world sports and doctor reports in GlucoPhone: aligning CGM, heart rate, pace, elevation, and pump insulin</h1>
+    <p class="post-lead">Endurance exercise is one of the hardest real-world settings for glucose management. In mid-October we added Medtronic CareLink pump overlays, Health Connect vitals, account-free Strava/FIT/GPX/TCX workout imports, and printable 1–90 day PDF and CSV doctor reports — put straight to the test on a real 21.88 km Azuga trail run.</p>
+  </div>
+
+  <figure class="post-hero-figure portrait-figure">
+    <a href="/assets/blog/azuga-run-report.webp" target="_blank" rel="noopener">
+      <img src="/assets/blog/azuga-run-report.webp" alt="Real GlucoPhone activity report generated for the Azuga 21k trail run on 17 October 2026, showing 21.88 km distance, 5h 48m duration, 69 glucose readings, heart rate, estimated grade-adjusted pace, elevation profile, and clearly labelled calculated basal insulin." width="730" height="926" fetchpriority="high">
+    </a>
+    <figcaption>
+      <span>Real activity report generated directly by GlucoPhone for the 17 October 2026 Azuga 21k run (21.88 km, 5h 48m, 69 glucose readings). Calculated basal insulin is explicitly distinguished from independently measured delivery.</span>
+      <a href="/assets/blog/azuga-run-report.webp" target="_blank" rel="noopener">View full size ↗</a>
+    </figcaption>
+  </figure>
+
+  <div class="post-body">
+    <section class="post-section" id="what-it-is">
+<h2>Seeing the full day on one timeline — not scattered across four apps</h2>
+<p>People managing glucose alongside serious training usually have to jump between a CGM app, a pump cloud portal, a sports watch platform, and spreadsheets before a clinic visit. Our mid-October GlucoPhone releases unified those streams locally on the phone — with <strong>no Strava login, no cloud aggregation server, and no data leaving the device</strong>.</p>
+<ul><li><strong>Medtronic CareLink pump context:</strong> Displays delivered boluses, temporary basal changes, and dual-wave boluses directly on the glucose chart, merging meals logged on the phone with pump carbohydrate entries.</li><li><strong>Account-free sports imports:</strong> Reads heart rate and steps from Android <strong>Health Connect</strong> and imports full workout tracks directly from a local <strong>Strava archive</strong> or standalone <strong>FIT, GPX, and TCX</strong> files.</li><li><strong>Real-world Azuga 21k test (17 October 2026):</strong> GlucoPhone generated the report shown above across <strong>21.88 km</strong> and <strong>5 hours 48 minutes</strong> of mountain trail running, aligning <strong>69 CGM readings</strong> with heart rate zones, estimated grade-adjusted pace, elevation behind the charts, time-in-range summary, and insulin context.</li></ul>
+</section>
+<section class="post-section" id="how-it-works">
+<h2>Printable 1–90 day PDF &amp; CSV reports built for clinic visits</h2>
+<p>Beyond single workouts, GlucoPhone exports structured <strong>1-to-90-day PDF and CSV reports</strong> directly on the phone: ambulatory-style glucose overlays by hour of day, stacked multi-day traces, insulin delivery distributions, and activity summaries — plus a shareable refresh log so real-day sync bugs can be diagnosed without guessing.</p>
+<p>Following our transparency standard, every exported report explicitly separates <strong>recorded boluses</strong> from <strong>calculated basal estimates</strong> derived from programmed rates so clinicians never mistake a reconstructed schedule for measured pump delivery.</p>
+<figure class="post-inline-figure portrait-figure"><a href="/assets/blog/report-overview.webp" target="_blank" rel="noopener"><img src="/assets/blog/report-overview.webp" alt="First page of a multi-day PDF overview report exported by GlucoPhone showing average glucose, Time in Range bar, GMI, sensor and pump coverage, ambulatory hourly percentile profile, and bolus/basal distributions." width="1275" height="1650" loading="lazy"></a><figcaption>Example multi-day PDF clinical summary generated locally by GlucoPhone (synthetic demo dataset). <a href="/assets/blog/report-overview.webp" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure>
+</section>
+<section class="post-section" id="where-to-use">
+<h2>Where to use exports and activity overlays</h2>
+<p>Open <strong>Connect</strong> in GlucoPhone to attach Dexcom Share, Nightscout/Nocturne, Medtronic CareLink, or Health Connect, import any <code>.fit</code>, <code>.gpx</code>, or <code>.tcx</code> file under <strong>Workouts</strong>, and generate a 1–90 day PDF or CSV under <strong>Export</strong>.</p>
+</section>
+
+    <div class="post-repos">
+      <h3>Repositories, models &amp; links</h3>
+      <ul>
+        <li><a href="https://github.com/GlucoseDAO/glucowatch" target="_blank" rel="noopener noreferrer">GitHub · GlucoseDAO/glucowatch ↗</a></li>
+<li><a href="https://github.com/GlucoseDAO/samsung_health_extractor" target="_blank" rel="noopener noreferrer">GitHub · GlucoseDAO/samsung_health_extractor ↗</a></li>
+      </ul>
+    </div>
+
+    <div class="post-actions">
+      <a class="button red" href="/#install">Get GlucoPhone <span>↗</span></a>
+      <a class="button outline" href="https://github.com/GlucoseDAO/glucowatch" target="_blank" rel="noopener noreferrer">View GlucoWatch repo <span>↗</span></a>
+    </div>
+
+    <p class="post-colophon">Milestone dated <time datetime="2026-10-19">19 October 2026</time> · Published <time datetime="2026-12-31">31 December 2026</time> by the GlucoseDAO team.</p>
+  </div>
+
+  <aside class="subscribe-box" id="subscribe" aria-labelledby="subscribe-title">
+  <div>
+    <h2 id="subscribe-title"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.6" fill="currentColor"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg> Follow GlucoseDAO updates</h2>
+    <p>Subscribe to our RSS feed in any reader, follow in Feedly, or get email digests via Blogtrottr — no account or tracking required.</p>
+    <div class="subscribe-actions">
+      <a class="primary" href="/blog/feed.xml">RSS feed (XML)</a>
+      <a href="https://feedly.com/i/subscription/feed/https%3A%2F%2Fglucosedao.github.io%2Fblog%2Ffeed.xml" target="_blank" rel="noopener noreferrer">Follow on Feedly ↗</a>
+      <a href="https://blogtrottr.com/" target="_blank" rel="noopener noreferrer">Subscribe by email ↗</a>
+    </div>
+  </div>
+  <div class="feed-url-box">
+    <label for="rss-url-code">Copy RSS feed URL</label>
+    <div class="feed-url-row">
+      <code id="rss-url-code">https://glucosedao.github.io/blog/feed.xml</code>
+      <button type="button" class="copy-btn" data-copy-text="https://glucosedao.github.io/blog/feed.xml">Copy</button>
+    </div>
+  </div>
+</aside>
+
+  <nav class="post-nav" aria-label="More posts">
+    <a href="/blog/international-glucose-prediction-challenge-27-families/"><span>← Earlier milestone · 6 October 2026</span><strong>6th of 31 teams in the International Glucose Prediction Challenge — and what 27 model families taught us</strong></a>
+    <a class="nav-next" href="/blog/teaching-glucose-forecasters-physiology/"><span>Next milestone · 25 October 2026 →</span><strong>Why accurate glucose forecasters get meals backwards — and how physiological what-if training fixes it</strong></a>
+  </nav>
+</article></main>
+<footer class="wrap"><div><a class="brand" href="/"><img src="/assets/glucose.jpeg" alt="" width="36" height="36">Glucose<span>DAO</span></a><p>Open science for glucose prediction.</p></div><div><a href="/blog/">Blog</a><a href="/blog/feed.xml">RSS</a><a href="https://github.com/GlucoseDAO/" target="_blank" rel="noopener">GitHub ↗</a><a href="https://sugar-sugar.study/" target="_blank" rel="noopener">Sugar Sugar ↗</a><a href="https://github.com/GlucoseDAO/glucowatch" target="_blank" rel="noopener">GlucoWatch ↗</a><a href="https://t.me/+yAejJ0xyucExMzg0" target="_blank" rel="noopener">Telegram ↗</a><a href="https://www.youtube.com/@GlucoseDao" target="_blank" rel="noopener">YouTube ↗</a><p>© 2026 GlucoseDAO</p></div></footer>
+<script>
+(function(){
+  const menu=document.querySelector('.menu'),nav=document.querySelector('nav');
+  if(menu&&nav){
+    menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');nav.classList.toggle('open',open)});
+    nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')}));
+  }
+  document.querySelectorAll('[data-copy-text]').forEach(btn=>{
+    btn.addEventListener('click',async()=>{
+      try{await navigator.clipboard.writeText(btn.getAttribute('data-copy-text')||window.location.href);const old=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>{btn.textContent=old},1800);}catch(e){}
+    });
+  });
+  const pills=document.querySelectorAll('[data-filter]');
+  const cards=document.querySelectorAll('[data-group]');
+  const countEl=document.getElementById('archive-count');
+  if(pills.length&&cards.length){
+    pills.forEach(p=>p.addEventListener('click',()=>{
+      const f=p.getAttribute('data-filter');
+      pills.forEach(x=>{x.classList.toggle('active',x===p);x.setAttribute('aria-pressed',String(x===p))});
+      let shown=0;
+      cards.forEach(c=>{const ok=f==='all'||c.getAttribute('data-group')===f;c.hidden=!ok;if(ok)shown++});
+      if(countEl)countEl.textContent=shown+(shown===1?' post':' posts');
+    }));
+  }
+})();
+</script>
+</body></html>

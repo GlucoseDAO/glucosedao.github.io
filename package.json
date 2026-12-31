@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "blog:build": "bun scripts/build-blog.ts",
+    "blog:check": "bun scripts/check-blog.ts",
+    "test": "bun scripts/check-blog.ts",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs"

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f4ef">
+<title>glucose_synthetic: a GPU simulator of thousands of virtual people with type 1 diabetes · GlucoseDAO</title>
+<meta name="description" content="Existing open diabetes simulators provide a few dozen virtual patients of a body model alone. In November we built glucose_synthetic — an open GPU-parallel simulator on UVA/Padova and Hovorka physiology calibrated to ~1,700 real MetaboNet participants, generating 96.5 million 5-minute rows that cut real-world forecast error when clinical data is scarce.">
+<link rel="canonical" href="https://glucosedao.github.io/blog/glucose-synthetic-gpu-t1d-simulator/">
+<link rel="alternate" type="application/rss+xml" title="GlucoseDAO Development Blog" href="/blog/feed.xml">
+<meta property="og:site_name" content="GlucoseDAO">
+<meta property="og:type" content="article">
+<meta property="og:title" content="glucose_synthetic: a GPU simulator of thousands of virtual people with type 1 diabetes · GlucoseDAO">
+<meta property="og:description" content="Existing open diabetes simulators provide a few dozen virtual patients of a body model alone. In November we built glucose_synthetic — an open GPU-parallel simulator on UVA/Padova and Hovorka physiology calibrated to ~1,700 real MetaboNet participants, generating 96.5 million 5-minute rows that cut real-world forecast error when clinical data is scarce.">
+<meta property="og:url" content="https://glucosedao.github.io/blog/glucose-synthetic-gpu-t1d-simulator/">
+<meta property="og:image" content="https://glucosedao.github.io/assets/blog/simulator.webp">
+<meta property="article:published_time" content="2026-12-31">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="glucose_synthetic: a GPU simulator of thousands of virtual people with type 1 diabetes · GlucoseDAO">
+<meta name="twitter:description" content="Existing open diabetes simulators provide a few dozen virtual patients of a body model alone. In November we built glucose_synthetic — an open GPU-parallel simulator on UVA/Padova and Hovorka physiology calibrated to ~1,700 real MetaboNet participants, generating 96.5 million 5-minute rows that cut real-world forecast error when clinical data is scarce.">
+<meta name="twitter:image" content="https://glucosedao.github.io/assets/blog/simulator.webp">
+<link rel="icon" href="/assets/glucose.jpeg">
+<link rel="stylesheet" href="/style.css?v=20261231-blog">
+<link rel="stylesheet" href="/blog.css?v=20261231-blog">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"glucose_synthetic: a GPU simulator of thousands of virtual people with type 1 diabetes","description":"Existing open diabetes simulators provide a few dozen virtual patients of a body model alone. In November we built glucose_synthetic — an open GPU-parallel simulator on UVA/Padova and Hovorka physiology calibrated to ~1,700 real MetaboNet participants, generating 96.5 million 5-minute rows that cut real-world forecast error when clinical data is scarce.","image":"https://glucosedao.github.io/assets/blog/simulator.webp","datePublished":"2026-12-31","dateCreated":"2026-11-18","author":{"@type":"Organization","name":"GlucoseDAO","url":"https://glucosedao.github.io"},"publisher":{"@type":"Organization","name":"GlucoseDAO","url":"https://glucosedao.github.io"},"mainEntityOfPage":"https://glucosedao.github.io/blog/glucose-synthetic-gpu-t1d-simulator/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/" aria-label="GlucoseDAO home"><img src="/assets/glucose.jpeg" alt="" width="40" height="40">Glucose<span>DAO</span></a><nav aria-label="Main navigation"><a href="/#study">Sugar Sugar</a><a href="/#research">Research</a><a href="/#app">Get the app</a><a href="/blog/" aria-current="page" style="color:var(--red);font-weight:600">Blog</a><a href="/#team">Team</a><a href="https://github.com/GlucoseDAO/" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.youtube.com/@GlucoseDao" target="_blank" rel="noopener">Videos ↗</a></nav><a class="nav-cta" href="/#join">Get involved <span>↗</span></a><button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button></header>
+<main id="main">
+<article class="post-article">
+  <div class="post-topbar">
+    <a href="/blog/">← All blog posts</a>
+    <div class="post-topbar-actions">
+      <a href="#subscribe">Subscribe (RSS)</a>
+      <button type="button" class="copy-btn" data-copy-text="https://glucosedao.github.io/blog/glucose-synthetic-gpu-t1d-simulator/">Copy link</button>
+    </div>
+  </div>
+  <div class="post-header">
+    <div class="post-meta-line">
+      <span class="post-topic-pill">Simulation &amp; ML</span>
+      <time datetime="2026-11-18">18 November 2026</time>
+      <span>· 2 min read</span>
+    </div>
+    <h1>glucose_synthetic: a GPU simulator of thousands of virtual people with type 1 diabetes</h1>
+    <p class="post-lead">Existing open diabetes simulators provide a few dozen virtual patients of a body model alone. In November we built glucose_synthetic — an open GPU-parallel simulator on UVA/Padova and Hovorka physiology calibrated to ~1,700 real MetaboNet participants, generating 96.5 million 5-minute rows that cut real-world forecast error when clinical data is scarce.</p>
+  </div>
+
+  <figure class="post-hero-figure">
+    <a href="/assets/blog/simulator.webp" target="_blank" rel="noopener">
+      <img src="/assets/blog/simulator.webp" alt="Infographic of the glucose_synthetic simulator showing 96.5M five-minute rows, 1,198 simulated histories (471 full year), 38.5 vs 38.1 mg/dL per unit insulin sensitivity match, 9 realism checks passed, and bar chart showing iLet MARD dropping from 20.1% to 18.9% at 10% real data and 18.2% to 18.0% at full data." width="1600" height="1216" fetchpriority="high">
+    </a>
+    <figcaption>
+      <span>glucose_synthetic in numbers, and what pretraining on 4,000 simulated people buys on the unseen 88-person iLet study.</span>
+      <a href="/assets/blog/simulator.webp" target="_blank" rel="noopener">View full size ↗</a>
+    </figcaption>
+  </figure>
+
+  <div class="post-body">
+    <section class="post-section" id="what-it-is">
+<h2>Why we built a behavioural + physiological GPU simulator</h2>
+<p>Public diabetes simulators such as <code>simglucose</code> model a handful of virtual patients using textbook body equations, but they do not capture how real people actually eat, use a bolus calculator, treat lows with fast rescue carbs, or forget to log meals. Meanwhile, real clinical datasets suffer from severe confounding — nearly half of meals go unlogged, and 84% of rows come from closed-loop pumps.</p>
+<p>In November we built and open-sourced <a href="https://github.com/GlucoseDAO/glucose_synthetic" target="_blank" rel="noopener noreferrer"><code>glucose_synthetic</code></a> on top of the open <strong>UVA/Padova</strong> and <strong>Hovorka</strong> physiological models, running <strong>thousands of virtual people simultaneously on a GPU</strong> with eating, dosing, and logging behaviours calibrated directly against MetaboNet&#39;s ~1,700 real people.</p>
+<ul><li><strong>Scale:</strong> Produced <strong>96.5 million five-minute rows</strong> across <strong>1,198 simulated histories</strong>, including <strong>471 full-year trajectories</strong>, where every meal, bolus, and rescue carb is known to the gram.</li><li><strong>Physiological realism gate:</strong> Virtual people respond to insulin almost identically to real clinical records — glucose falls by <strong>38.5 mg/dL per unit</strong> in simulation versus <strong>38.1 mg/dL per unit</strong> in real MetaboNet clean corrections. Every simulator change is merged only if it passes <strong>9 automated realism checks</strong> and is measured on downstream forecasters.</li><li><strong>Realistic life details:</strong> Includes carbs logged through a bolus calculator, a fast rescue-carb gut absorption pathway for hypoglycaemia treatment, and imperfect user logging.</li></ul>
+</section>
+<section class="post-section" id="how-it-works">
+<h2>What pretraining on 4,000 simulated people actually buys</h2>
+<p>We tested whether simulated trajectories transfer to unseen real people by evaluating on the held-out 88-person <strong>iLet bionic pancreas study</strong> (3,173 forecast origins):</p>
+<div class="post-table-wrap"><table class="post-table">
+<caption>Zero-shot iLet forecast error (30–120 min MARD, lower is better) with and without simulated pretraining</caption>
+<thead><tr><th>Training regime</th><th>iLet MARD (30–120 min)</th><th>Gain from simulation</th></tr></thead>
+<tbody><tr><td>Flat persistence baseline</td><td>27.8%</td><td>Reference floor</td></tr><tr><td>Best model trained on <strong>simulated people only</strong></td><td>23.2%</td><td>4.6 pts better than flat, zero real data</td></tr><tr><td>10% of real people, no simulation</td><td>20.1%</td><td>—</td></tr><tr><td>10% of real people, <strong>pretrained on 4,000 simulated people</strong></td><td><strong>18.9%</strong></td><td><strong>−1.2 MARD points</strong></td></tr><tr><td>All real people, no simulation</td><td>18.2%</td><td>—</td></tr><tr><td>All real people, <strong>pretrained on 4,000 simulated people</strong></td><td><strong>18.0%</strong></td><td><strong>−0.2 MARD points</strong> (overall best)</td></tr></tbody>
+</table></div>
+<figure class="post-inline-figure"><a href="/assets/blog/forecast-error-ilet.webp" target="_blank" rel="noopener"><img src="/assets/blog/forecast-error-ilet.webp" alt="Horizontal bar chart comparing 30–120 minute MARD on the unseen iLet pump study: flat persistence 27.8%, simulated-only 23.2%, TempoPFN 22.4%, Timestral 21.7%, KronLSTM real-only 18.2%, and KronLSTM simulated pretrain then real 18.0%." width="1600" height="896" loading="lazy"></a><figcaption>How simulated pretraining + real fine-tuning compares against zero-shot foundation models and flat persistence on the unseen iLet cohort. <a href="/assets/blog/forecast-error-ilet.webp" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure>
+<div class="post-note"><strong>Note:</strong> Honest gap to close next: our current simulated people still leave only ~22% of meals unlogged, compared with ~46% in MetaboNet real records (and ~71% in Livia&#39;s pump months). Raising unlogged-meal realism to match real humans is one of our top early-2027 priorities.</div>
+</section>
+<section class="post-section" id="where-to-use">
+<h2>Where to find the simulator</h2>
+<p>The full simulator, its 9 realism audits, and dataset generation scripts are open source at <a href="https://github.com/GlucoseDAO/glucose_synthetic" target="_blank" rel="noopener noreferrer"><code>github.com/GlucoseDAO/glucose_synthetic</code></a>. We also used <code>glucose_synthetic</code> to support our physiological what-if validation and to feed four accepted late-breaking abstracts submitted to ATTD 2027 on 10 November.</p>
+</section>
+
+    <div class="post-repos">
+      <h3>Repositories, models &amp; links</h3>
+      <ul>
+        <li><a href="https://github.com/GlucoseDAO/glucose_synthetic" target="_blank" rel="noopener noreferrer">GitHub · GlucoseDAO/glucose_synthetic ↗</a></li>
+<li><a href="https://glucosedao.github.io/blog/teaching-glucose-forecasters-physiology/" target="_blank" rel="noopener noreferrer">Related · Teaching forecasters physiology ↗</a></li>
+      </ul>
+    </div>
+
+    <div class="post-actions">
+      <a class="button red" href="https://github.com/GlucoseDAO/glucose_synthetic" target="_blank" rel="noopener noreferrer">Explore glucose_synthetic <span>↗</span></a>
+      <a class="button outline" href="https://glucosedao.github.io/blog/from-glucose-to-genomes-kronlstm-and-krongenome/" target="_blank" rel="noopener noreferrer">Read the KronLSTM follow-up <span>↗</span></a>
+    </div>
+
+    <p class="post-colophon">Milestone dated <time datetime="2026-11-18">18 November 2026</time> · Published <time datetime="2026-12-31">31 December 2026</time> by the GlucoseDAO team.</p>
+  </div>
+
+  <aside class="subscribe-box" id="subscribe" aria-labelledby="subscribe-title">
+  <div>
+    <h2 id="subscribe-title"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.6" fill="currentColor"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg> Follow GlucoseDAO updates</h2>
+    <p>Subscribe to our RSS feed in any reader, follow in Feedly, or get email digests via Blogtrottr — no account or tracking required.</p>
+    <div class="subscribe-actions">
+      <a class="primary" href="/blog/feed.xml">RSS feed (XML)</a>
+      <a href="https://feedly.com/i/subscription/feed/https%3A%2F%2Fglucosedao.github.io%2Fblog%2Ffeed.xml" target="_blank" rel="noopener noreferrer">Follow on Feedly ↗</a>
+      <a href="https://blogtrottr.com/" target="_blank" rel="noopener noreferrer">Subscribe by email ↗</a>
+    </div>
+  </div>
+  <div class="feed-url-box">
+    <label for="rss-url-code">Copy RSS feed URL</label>
+    <div class="feed-url-row">
+      <code id="rss-url-code">https://glucosedao.github.io/blog/feed.xml</code>
+      <button type="button" class="copy-btn" data-copy-text="https://glucosedao.github.io/blog/feed.xml">Copy</button>
+    </div>
+  </div>
+</aside>
+
+  <nav class="post-nav" aria-label="More posts">
+    <a href="/blog/glucowatch-on-fdroid-and-on-device-onnx/"><span>← Earlier milestone · 1 November 2026</span><strong>GlucoWatch lands on F-Droid — plus local ONNX forecasting, watch Koopman models, and offline meal logging</strong></a>
+    <a class="nav-next" href="/blog/from-glucose-to-genomes-kronlstm-and-krongenome/"><span>Next milestone · 8 December 2026 →</span><strong>From glucose to genomes: 18.0% MARD with streaming KronLSTM, upstream PRs, and the KronGenome spin-off</strong></a>
+  </nav>
+</article></main>
+<footer class="wrap"><div><a class="brand" href="/"><img src="/assets/glucose.jpeg" alt="" width="36" height="36">Glucose<span>DAO</span></a><p>Open science for glucose prediction.</p></div><div><a href="/blog/">Blog</a><a href="/blog/feed.xml">RSS</a><a href="https://github.com/GlucoseDAO/" target="_blank" rel="noopener">GitHub ↗</a><a href="https://sugar-sugar.study/" target="_blank" rel="noopener">Sugar Sugar ↗</a><a href="https://github.com/GlucoseDAO/glucowatch" target="_blank" rel="noopener">GlucoWatch ↗</a><a href="https://t.me/+yAejJ0xyucExMzg0" target="_blank" rel="noopener">Telegram ↗</a><a href="https://www.youtube.com/@GlucoseDao" target="_blank" rel="noopener">YouTube ↗</a><p>© 2026 GlucoseDAO</p></div></footer>
+<script>
+(function(){
+  const menu=document.querySelector('.menu'),nav=document.querySelector('nav');
+  if(menu&&nav){
+    menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');nav.classList.toggle('open',open)});
+    nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')}));
+  }
+  document.querySelectorAll('[data-copy-text]').forEach(btn=>{
+    btn.addEventListener('click',async()=>{
+      try{await navigator.clipboard.writeText(btn.getAttribute('data-copy-text')||window.location.href);const old=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>{btn.textContent=old},1800);}catch(e){}
+    });
+  });
+  const pills=document.querySelectorAll('[data-filter]');
+  const cards=document.querySelectorAll('[data-group]');
+  const countEl=document.getElementById('archive-count');
+  if(pills.length&&cards.length){
+    pills.forEach(p=>p.addEventListener('click',()=>{
+      const f=p.getAttribute('data-filter');
+      pills.forEach(x=>{x.classList.toggle('active',x===p);x.setAttribute('aria-pressed',String(x===p))});
+      let shown=0;
+      cards.forEach(c=>{const ok=f==='all'||c.getAttribute('data-group')===f;c.hidden=!ok;if(ok)shown++});
+      if(countEl)countEl.textContent=shown+(shown===1?' post':' posts');
+    }));
+  }
+})();
+</script>
+</body></html>

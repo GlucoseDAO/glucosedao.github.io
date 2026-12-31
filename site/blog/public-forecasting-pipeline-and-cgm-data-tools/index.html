@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f4ef">
+<title>From raw CGM exports to cross-cohort baselines: cgm_format, GluMind, and our public forecasting pipeline · GlucoseDAO</title>
+<meta name="description" content="Most of a glucose forecaster&#39;s reliability is decided before a single epoch trains. In February 2026 we published our open forecasting pipeline with GluMind, NHITS, TFT, and NBEATSx cross-cohort baselines — backed by cgm_format on PyPI, strict leakage audits, and Livia&#39;s first public personal CGM datasets on Hugging Face.">
+<link rel="canonical" href="https://glucosedao.github.io/blog/public-forecasting-pipeline-and-cgm-data-tools/">
+<link rel="alternate" type="application/rss+xml" title="GlucoseDAO Development Blog" href="/blog/feed.xml">
+<meta property="og:site_name" content="GlucoseDAO">
+<meta property="og:type" content="article">
+<meta property="og:title" content="From raw CGM exports to cross-cohort baselines: cgm_format, GluMind, and our public forecasting pipeline · GlucoseDAO">
+<meta property="og:description" content="Most of a glucose forecaster&#39;s reliability is decided before a single epoch trains. In February 2026 we published our open forecasting pipeline with GluMind, NHITS, TFT, and NBEATSx cross-cohort baselines — backed by cgm_format on PyPI, strict leakage audits, and Livia&#39;s first public personal CGM datasets on Hugging Face.">
+<meta property="og:url" content="https://glucosedao.github.io/blog/public-forecasting-pipeline-and-cgm-data-tools/">
+<meta property="og:image" content="https://glucosedao.github.io/assets/blog/data-pipeline.webp">
+<meta property="article:published_time" content="2026-12-31">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="From raw CGM exports to cross-cohort baselines: cgm_format, GluMind, and our public forecasting pipeline · GlucoseDAO">
+<meta name="twitter:description" content="Most of a glucose forecaster&#39;s reliability is decided before a single epoch trains. In February 2026 we published our open forecasting pipeline with GluMind, NHITS, TFT, and NBEATSx cross-cohort baselines — backed by cgm_format on PyPI, strict leakage audits, and Livia&#39;s first public personal CGM datasets on Hugging Face.">
+<meta name="twitter:image" content="https://glucosedao.github.io/assets/blog/data-pipeline.webp">
+<link rel="icon" href="/assets/glucose.jpeg">
+<link rel="stylesheet" href="/style.css?v=20261231-blog">
+<link rel="stylesheet" href="/blog.css?v=20261231-blog">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"From raw CGM exports to cross-cohort baselines: cgm_format, GluMind, and our public forecasting pipeline","description":"Most of a glucose forecaster's reliability is decided before a single epoch trains. In February 2026 we published our open forecasting pipeline with GluMind, NHITS, TFT, and NBEATSx cross-cohort baselines — backed by cgm_format on PyPI, strict leakage audits, and Livia's first public personal CGM datasets on Hugging Face.","image":"https://glucosedao.github.io/assets/blog/data-pipeline.webp","datePublished":"2026-12-31","dateCreated":"2026-02-18","author":{"@type":"Organization","name":"GlucoseDAO","url":"https://glucosedao.github.io"},"publisher":{"@type":"Organization","name":"GlucoseDAO","url":"https://glucosedao.github.io"},"mainEntityOfPage":"https://glucosedao.github.io/blog/public-forecasting-pipeline-and-cgm-data-tools/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/" aria-label="GlucoseDAO home"><img src="/assets/glucose.jpeg" alt="" width="40" height="40">Glucose<span>DAO</span></a><nav aria-label="Main navigation"><a href="/#study">Sugar Sugar</a><a href="/#research">Research</a><a href="/#app">Get the app</a><a href="/blog/" aria-current="page" style="color:var(--red);font-weight:600">Blog</a><a href="/#team">Team</a><a href="https://github.com/GlucoseDAO/" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.youtube.com/@GlucoseDao" target="_blank" rel="noopener">Videos ↗</a></nav><a class="nav-cta" href="/#join">Get involved <span>↗</span></a><button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button></header>
+<main id="main">
+<article class="post-article">
+  <div class="post-topbar">
+    <a href="/blog/">← All blog posts</a>
+    <div class="post-topbar-actions">
+      <a href="#subscribe">Subscribe (RSS)</a>
+      <button type="button" class="copy-btn" data-copy-text="https://glucosedao.github.io/blog/public-forecasting-pipeline-and-cgm-data-tools/">Copy link</button>
+    </div>
+  </div>
+  <div class="post-header">
+    <div class="post-meta-line">
+      <span class="post-topic-pill">Data &amp; Open Baselines</span>
+      <time datetime="2026-02-18">18 February 2026</time>
+      <span>· 2 min read</span>
+    </div>
+    <h1>From raw CGM exports to cross-cohort baselines: cgm_format, GluMind, and our public forecasting pipeline</h1>
+    <p class="post-lead">Most of a glucose forecaster&#39;s reliability is decided before a single epoch trains. In February 2026 we published our open forecasting pipeline with GluMind, NHITS, TFT, and NBEATSx cross-cohort baselines — backed by cgm_format on PyPI, strict leakage audits, and Livia&#39;s first public personal CGM datasets on Hugging Face.</p>
+  </div>
+
+  <figure class="post-hero-figure">
+    <a href="/assets/blog/data-pipeline.webp" target="_blank" rel="noopener">
+      <img src="/assets/blog/data-pipeline.webp" alt="Flow diagram showing how raw CGM exports from MetaboNet, iLet, AI-READI, Livia&#39;s devices, Gluroo, and simulation pass through open converters onto one checked 5-minute grid with leakage certificates and audit checks." width="1600" height="1088" fetchpriority="high">
+    </a>
+    <figcaption>
+      <span>From raw exports to certified training pools: our open converters, unified 5-minute grid, strict train/test isolation certificates, and three real data bugs caught by audits before training.</span>
+      <a href="/assets/blog/data-pipeline.webp" target="_blank" rel="noopener">View full size ↗</a>
+    </figcaption>
+  </figure>
+
+  <div class="post-body">
+    <section class="post-section" id="what-it-is">
+<h2>Why we started 2026 with data converters and audits</h2>
+<p>Every continuous glucose monitor, insulin pump, and public diabetes study exports a different schema, timestamp convention, and unit system. Naively merging CSV files silently introduces train/test leakage, turns missing sensor stretches into fake zero-glucose readings, or conflates basal injections with rapid meal boluses.</p>
+<p>Before chasing complex architectures, we built an open, reusable data layer that puts every source onto <strong>one checked 5-minute grid</strong> (CGM glucose, basal insulin in U/h, boluses in units, and logged carbohydrates in grams, splitting sequences at gaps longer than 15 minutes so masks are never read as readings) and stamps every training pool with a <strong>certificate</strong> guaranteeing zero overlap with test hours.</p>
+<ul><li><strong>Silent bugs caught before training:</strong> Our audits caught <strong>11 long-acting insulin doses logged as rapid boluses</strong> in Livia&#39;s pre-pump injection years (which would have taught a model that huge boluses do nothing), <strong>series containing zero glucose readings</strong> that naive fills would have fabricated as zeros, and <strong>1,228 MetaboNet participants</strong> sitting in seven DUA-restricted studies outside the public files.</li><li><strong>Public personal datasets with consent:</strong> Livia Zaharia published her own pre-pump years (<code>livia-prepump-public</code>, 556,615 rows across 2019–2025) and later her 2026 pump months (<code>livia-dexcom-g6-minimed-720g-public</code>, 26,420 rows) on Hugging Face so any researcher can benchmark against real daily life.</li></ul>
+<figure class="post-inline-figure"><a href="/assets/blog/datasets.webp" target="_blank" rel="noopener"><img src="/assets/blog/datasets.webp" alt="Table of the seven data sources used across GlucoseDAO in 2026: MetaboNet, iLet study, Livia pump, Livia pre-pump, Gluroo exports, AI-READI, and simulated people, describing what each holds and its evaluation role." width="1600" height="1184" loading="lazy"></a><figcaption>The seven data sources that anchored GlucoseDAO&#39;s 2026 forecasting work — each with a clearly separated role. <a href="/assets/blog/datasets.webp" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure>
+</section>
+<section class="post-section" id="how-it-works">
+<h2>The open-source data &amp; baseline toolkit</h2>
+<p>In February we paired the data layer with our public <a href="https://github.com/GlucoseDAO/glucose-forecasting" target="_blank" rel="noopener noreferrer"><code>glucose-forecasting</code></a> pipeline featuring <strong>GluMind</strong> (<code>glumind-global-h12</code>) alongside <strong>NHITS</strong>, <strong>TFT</strong>, and <strong>NBEATSx</strong> baselines evaluated across cohorts in the AI-READI style. Every tool in the stack can be reused independently:</p>
+<div class="post-table-wrap"><table class="post-table">
+<caption>Open-source GlucoseDAO data and baseline repositories</caption>
+<thead><tr><th>Repository</th><th>What it does</th></tr></thead>
+<tbody><tr><td><a href="https://github.com/GlucoseDAO/cgm_format" target="_blank" rel="noopener noreferrer"><code>cgm_format</code></a></td><td>Converts Dexcom, Libre, Medtronic CareLink &amp; Nightscout exports to one checked schema (<a href="https://pypi.org/project/cgm-format/" target="_blank" rel="noopener noreferrer">on PyPI</a>)</td></tr><tr><td><a href="https://github.com/GlucoseDAO/glucose_data_processing" target="_blank" rel="noopener noreferrer"><code>glucose_data_processing</code></a></td><td>Prepares multi-cohort CGM datasets for time-series training</td></tr><tr><td><a href="https://github.com/GlucoseDAO/samsung_health_extractor" target="_blank" rel="noopener noreferrer"><code>samsung_health_extractor</code></a></td><td>Extracts heart rate, steps, and workouts from Samsung Health exports</td></tr><tr><td><a href="https://github.com/GlucoseDAO/glucose-forecasting" target="_blank" rel="noopener noreferrer"><code>glucose-forecasting</code></a></td><td>Public forecasting pipeline with cross-cohort evaluation &amp; GluMind</td></tr><tr><td><a href="https://github.com/GlucoseDAO/GlucoBench" target="_blank" rel="noopener noreferrer"><code>GlucoBench</code></a></td><td>Forked public catalogue of CGM datasets and benchmark baselines</td></tr><tr><td><a href="https://github.com/GlucoseDAO/gluRPC" target="_blank" rel="noopener noreferrer"><code>gluRPC</code></a> &amp; <a href="https://github.com/GlucoseDAO/glucosedao_client" target="_blank" rel="noopener noreferrer"><code>glucosedao_client</code></a></td><td>Prediction RPC service and Python client</td></tr></tbody>
+</table></div>
+<figure class="post-code"><figcaption>Install cgm_format from PyPI to normalize raw CGM exports</figcaption><pre><code>pip install cgm-format
+cgm-cli detect my_cgm_export.csv</code></pre></figure>
+</section>
+<section class="post-section" id="where-to-use">
+<h2>Where to start with our open data tools</h2>
+<p>Install <code>cgm-format</code> from <a href="https://pypi.org/project/cgm-format/" target="_blank" rel="noopener noreferrer">PyPI</a>, clone <a href="https://github.com/GlucoseDAO/glucose-forecasting" target="_blank" rel="noopener noreferrer"><code>glucose-forecasting</code></a>, or download the public <a href="https://huggingface.co/GlucoseDao/glumind-global-h12" target="_blank" rel="noopener noreferrer"><code>glumind-global-h12</code></a> checkpoint and Livia&#39;s public records directly from Hugging Face.</p>
+</section>
+
+    <div class="post-repos">
+      <h3>Repositories, models &amp; links</h3>
+      <ul>
+        <li><a href="https://pypi.org/project/cgm-format/" target="_blank" rel="noopener noreferrer">PyPI · cgm-format ↗</a></li>
+<li><a href="https://github.com/GlucoseDAO/glucose-forecasting" target="_blank" rel="noopener noreferrer">GitHub · GlucoseDAO/glucose-forecasting ↗</a></li>
+<li><a href="https://huggingface.co/GlucoseDao/glumind-global-h12" target="_blank" rel="noopener noreferrer">Hugging Face · GluMind global forecaster ↗</a></li>
+<li><a href="https://huggingface.co/datasets/GlucoseDao/livia-prepump-public" target="_blank" rel="noopener noreferrer">Hugging Face · Livia&#39;s pre-pump dataset ↗</a></li>
+<li><a href="https://huggingface.co/datasets/GlucoseDao/livia-dexcom-g6-minimed-720g-public" target="_blank" rel="noopener noreferrer">Hugging Face · Livia&#39;s pump months dataset ↗</a></li>
+      </ul>
+    </div>
+
+    <div class="post-actions">
+      <a class="button red" href="https://pypi.org/project/cgm-format/" target="_blank" rel="noopener noreferrer">Install cgm-format on PyPI <span>↗</span></a>
+      <a class="button outline" href="https://github.com/GlucoseDAO/glucose-forecasting" target="_blank" rel="noopener noreferrer">Explore glucose-forecasting <span>↗</span></a>
+    </div>
+
+    <p class="post-colophon">Milestone dated <time datetime="2026-02-18">18 February 2026</time> · Published <time datetime="2026-12-31">31 December 2026</time> by the GlucoseDAO team.</p>
+  </div>
+
+  <aside class="subscribe-box" id="subscribe" aria-labelledby="subscribe-title">
+  <div>
+    <h2 id="subscribe-title"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.6" fill="currentColor"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg> Follow GlucoseDAO updates</h2>
+    <p>Subscribe to our RSS feed in any reader, follow in Feedly, or get email digests via Blogtrottr — no account or tracking required.</p>
+    <div class="subscribe-actions">
+      <a class="primary" href="/blog/feed.xml">RSS feed (XML)</a>
+      <a href="https://feedly.com/i/subscription/feed/https%3A%2F%2Fglucosedao.github.io%2Fblog%2Ffeed.xml" target="_blank" rel="noopener noreferrer">Follow on Feedly ↗</a>
+      <a href="https://blogtrottr.com/" target="_blank" rel="noopener noreferrer">Subscribe by email ↗</a>
+    </div>
+  </div>
+  <div class="feed-url-box">
+    <label for="rss-url-code">Copy RSS feed URL</label>
+    <div class="feed-url-row">
+      <code id="rss-url-code">https://glucosedao.github.io/blog/feed.xml</code>
+      <button type="button" class="copy-btn" data-copy-text="https://glucosedao.github.io/blog/feed.xml">Copy</button>
+    </div>
+  </div>
+</aside>
+
+  <nav class="post-nav" aria-label="More posts">
+    <div></div>
+    <a class="nav-next" href="/blog/sugar-sugar-human-vs-ai-study/"><span>Next milestone · 14 March 2026 →</span><strong>Sugar-Sugar: ethics approval at Rostock and the game benchmarking humans against glucose AI</strong></a>
+  </nav>
+</article></main>
+<footer class="wrap"><div><a class="brand" href="/"><img src="/assets/glucose.jpeg" alt="" width="36" height="36">Glucose<span>DAO</span></a><p>Open science for glucose prediction.</p></div><div><a href="/blog/">Blog</a><a href="/blog/feed.xml">RSS</a><a href="https://github.com/GlucoseDAO/" target="_blank" rel="noopener">GitHub ↗</a><a href="https://sugar-sugar.study/" target="_blank" rel="noopener">Sugar Sugar ↗</a><a href="https://github.com/GlucoseDAO/glucowatch" target="_blank" rel="noopener">GlucoWatch ↗</a><a href="https://t.me/+yAejJ0xyucExMzg0" target="_blank" rel="noopener">Telegram ↗</a><a href="https://www.youtube.com/@GlucoseDao" target="_blank" rel="noopener">YouTube ↗</a><p>© 2026 GlucoseDAO</p></div></footer>
+<script>
+(function(){
+  const menu=document.querySelector('.menu'),nav=document.querySelector('nav');
+  if(menu&&nav){
+    menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');nav.classList.toggle('open',open)});
+    nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')}));
+  }
+  document.querySelectorAll('[data-copy-text]').forEach(btn=>{
+    btn.addEventListener('click',async()=>{
+      try{await navigator.clipboard.writeText(btn.getAttribute('data-copy-text')||window.location.href);const old=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>{btn.textContent=old},1800);}catch(e){}
+    });
+  });
+  const pills=document.querySelectorAll('[data-filter]');
+  const cards=document.querySelectorAll('[data-group]');
+  const countEl=document.getElementById('archive-count');
+  if(pills.length&&cards.length){
+    pills.forEach(p=>p.addEventListener('click',()=>{
+      const f=p.getAttribute('data-filter');
+      pills.forEach(x=>{x.classList.toggle('active',x===p);x.setAttribute('aria-pressed',String(x===p))});
+      let shown=0;
+      cards.forEach(c=>{const ok=f==='all'||c.getAttribute('data-group')===f;c.hidden=!ok;if(ok)shown++});
+      if(countEl)countEl.textContent=shown+(shown===1?' post':' posts');
+    }));
+  }
+})();
+</script>
+</body></html>

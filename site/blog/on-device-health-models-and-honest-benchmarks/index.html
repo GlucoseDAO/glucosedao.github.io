@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f4ef">
+<title>Beyond glucose: benchmarking on-device food, pulse, face-age, and exercise models against the &quot;free answer&quot; · GlucoseDAO</title>
+<meta name="description" content="Glucose does not live in isolation from meals, heart rate, sleep, and exercise. This month we audited 130 open health models and datasets, grew our public Hugging Face collection to 17 offline ONNX models, launched a zero-upload browser face-age demo — and deleted three models that failed to beat a trivial baseline on unseen data.">
+<link rel="canonical" href="https://glucosedao.github.io/blog/on-device-health-models-and-honest-benchmarks/">
+<link rel="alternate" type="application/rss+xml" title="GlucoseDAO Development Blog" href="/blog/feed.xml">
+<meta property="og:site_name" content="GlucoseDAO">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Beyond glucose: benchmarking on-device food, pulse, face-age, and exercise models against the &quot;free answer&quot; · GlucoseDAO">
+<meta property="og:description" content="Glucose does not live in isolation from meals, heart rate, sleep, and exercise. This month we audited 130 open health models and datasets, grew our public Hugging Face collection to 17 offline ONNX models, launched a zero-upload browser face-age demo — and deleted three models that failed to beat a trivial baseline on unseen data.">
+<meta property="og:url" content="https://glucosedao.github.io/blog/on-device-health-models-and-honest-benchmarks/">
+<meta property="og:image" content="https://glucosedao.github.io/assets/blog/on-device-models.webp">
+<meta property="article:published_time" content="2026-12-31">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Beyond glucose: benchmarking on-device food, pulse, face-age, and exercise models against the &quot;free answer&quot; · GlucoseDAO">
+<meta name="twitter:description" content="Glucose does not live in isolation from meals, heart rate, sleep, and exercise. This month we audited 130 open health models and datasets, grew our public Hugging Face collection to 17 offline ONNX models, launched a zero-upload browser face-age demo — and deleted three models that failed to beat a trivial baseline on unseen data.">
+<meta name="twitter:image" content="https://glucosedao.github.io/assets/blog/on-device-models.webp">
+<link rel="icon" href="/assets/glucose.jpeg">
+<link rel="stylesheet" href="/style.css?v=20261231-blog">
+<link rel="stylesheet" href="/blog.css?v=20261231-blog">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Beyond glucose: benchmarking on-device food, pulse, face-age, and exercise models against the \"free answer\"","description":"Glucose does not live in isolation from meals, heart rate, sleep, and exercise. This month we audited 130 open health models and datasets, grew our public Hugging Face collection to 17 offline ONNX models, launched a zero-upload browser face-age demo — and deleted three models that failed to beat a trivial baseline on unseen data.","image":"https://glucosedao.github.io/assets/blog/on-device-models.webp","datePublished":"2026-12-31","dateCreated":"2026-12-20","author":{"@type":"Organization","name":"GlucoseDAO","url":"https://glucosedao.github.io"},"publisher":{"@type":"Organization","name":"GlucoseDAO","url":"https://glucosedao.github.io"},"mainEntityOfPage":"https://glucosedao.github.io/blog/on-device-health-models-and-honest-benchmarks/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/" aria-label="GlucoseDAO home"><img src="/assets/glucose.jpeg" alt="" width="40" height="40">Glucose<span>DAO</span></a><nav aria-label="Main navigation"><a href="/#study">Sugar Sugar</a><a href="/#research">Research</a><a href="/#app">Get the app</a><a href="/blog/" aria-current="page" style="color:var(--red);font-weight:600">Blog</a><a href="/#team">Team</a><a href="https://github.com/GlucoseDAO/" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.youtube.com/@GlucoseDao" target="_blank" rel="noopener">Videos ↗</a></nav><a class="nav-cta" href="/#join">Get involved <span>↗</span></a><button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button></header>
+<main id="main">
+<article class="post-article">
+  <div class="post-topbar">
+    <a href="/blog/">← All blog posts</a>
+    <div class="post-topbar-actions">
+      <a href="#subscribe">Subscribe (RSS)</a>
+      <button type="button" class="copy-btn" data-copy-text="https://glucosedao.github.io/blog/on-device-health-models-and-honest-benchmarks/">Copy link</button>
+    </div>
+  </div>
+  <div class="post-header">
+    <div class="post-meta-line">
+      <span class="post-topic-pill">On-Device ML</span>
+      <time datetime="2026-12-20">20 December 2026</time>
+      <span>· 3 min read</span>
+    </div>
+    <h1>Beyond glucose: benchmarking on-device food, pulse, face-age, and exercise models against the &quot;free answer&quot;</h1>
+    <p class="post-lead">Glucose does not live in isolation from meals, heart rate, sleep, and exercise. This month we audited 130 open health models and datasets, grew our public Hugging Face collection to 17 offline ONNX models, launched a zero-upload browser face-age demo — and deleted three models that failed to beat a trivial baseline on unseen data.</p>
+  </div>
+
+  <figure class="post-hero-figure">
+    <a href="/assets/blog/on-device-models.webp" target="_blank" rel="noopener">
+      <img src="/assets/blog/on-device-models.webp" alt="Dot plot showing every published GlucoseDAO on-device model&#39;s error as a fraction of the free answer on an unseen dataset: selfie rPPG 2.9x better, face-age DINOv3 and MiVOLO 2.8x better, facial expression 2.4x better, finger camera PPG 2.4x better, food carbohydrates 1.8x better, and wrist exercise 1.2x better." width="1600" height="944" fetchpriority="high">
+    </a>
+    <figcaption>
+      <span>Every published on-device model scored on a dataset it never trained on, normalized against the &quot;free answer&quot; (dataset average or majority class). A dot left of the red line means the model adds real value.</span>
+      <a href="/assets/blog/on-device-models.webp" target="_blank" rel="noopener">View full size ↗</a>
+    </figcaption>
+  </figure>
+
+  <div class="post-body">
+    <section class="post-section" id="what-it-is">
+<h2>Why we benchmark every on-device model against the &quot;free answer&quot;</h2>
+<p>As GlucoWatch Suite grew beyond CGM readings to accept meal photos, camera pulse checks, watch accelerometers, and sleep exports, we began packaging compact ONNX models (under 200 MB) that run completely offline on a phone or watch. Our open pulse dataset (<code>GlucoseDao/ppg-windows</code>) alone crossed <strong>995 downloads</strong> without promotion, confirming strong demand for open, local-first health ML.</p>
+<p>To keep our collection honest, we enforce one hard rule: <strong>every model is tested on an external dataset it never trained on, and compared against the &quot;free answer&quot;</strong> — guessing the dataset&#39;s average value for a number, or its commonest class for a label. If a model cannot beat the free answer on unseen data, it comes out of the collection.</p>
+<div class="post-table-wrap"><table class="post-table">
+<caption>Published on-device models in the GlucoseDAO Hugging Face collection evaluated on unseen external benchmarks</caption>
+<thead><tr><th>Model</th><th>External benchmark</th><th>Model error / accuracy</th><th>Free answer</th><th>Outcome</th></tr></thead>
+<tbody><tr><td><code>face-heart-rate-selfie</code></td><td>MCD-rPPG (200 people, best 60%)</td><td><strong>3.8 bpm</strong></td><td>11.1 bpm</td><td>Kept (2.9× better)</td></tr><tr><td><code>face-age-dinov3</code></td><td>AgeDB (16,488 faces)</td><td><strong>5.6 years</strong></td><td>15.8 years</td><td>Kept (2.8× better)</td></tr><tr><td><code>face-age-mivolo</code></td><td>AgeDB (16,488 faces)</td><td><strong>5.7 years</strong></td><td>15.8 years</td><td>Kept (2.8× better)</td></tr><tr><td><code>face-expression-emotiefflib</code></td><td>FER2013 (7,178 faces)</td><td><strong>60% right</strong></td><td>25% right</td><td>Kept (2.4× better)</td></tr><tr><td><code>finger-heart-rate-camera</code></td><td>BUT PPG (30 people)</td><td><strong>5.0 bpm</strong></td><td>11.8 bpm</td><td>Kept (2.4× better)</td></tr><tr><td><code>food-photo-nutrition-finetuned</code></td><td>DFood-TJ (3,280 dishes)</td><td><strong>16 g carbs</strong></td><td>28 g carbs</td><td>Kept, portion-weight caveat noted</td></tr><tr><td><code>watch-exercise-mmfit</code></td><td>MM-Fit (5 unseen people)</td><td><strong>95% right</strong></td><td>79% right</td><td>Kept with single-dataset warning</td></tr><tr><td><code>gait-steps-phone-pocket</code></td><td>Unseen people of own dataset</td><td>Beats free answer</td><td>—</td><td>Kept with single-dataset warning</td></tr></tbody>
+</table></div>
+</section>
+<section class="post-section" id="what-we-removed">
+<h2>What failed our audit — and what we learned about plates, wrists, and sleep</h2>
+<p>Testing on unseen kitchens and real-world watch recordings exposed several widely assumed capabilities that break outside lab splits:</p>
+<ul><li><strong>Three models removed in December:</strong> Two early frozen DINOv2 food heads (<code>food-photo-nutrition-dinov2</code> and <code>dinov2-small</code>) did no better than guessing a dataset&#39;s mean on unseen cuisines; our full fine-tune replaced them. A wrist activity classifier trained on scripted sessions predicted &quot;walking&quot; almost exclusively on real-life days, so we removed it too.</li><li><strong>Portion weight cannot be read reliably from a single photo alone:</strong> While <code>food-photo-nutrition-finetuned</code> predicts carbohydrates well (16 g vs 28 g error on DFood-TJ), estimating total gram weight failed to beat the dataset average on Danish meal photos and missed by ~249 g on ACETADA hospital meals. That is why GlucoPhone lets users type or adjust meal weight manually — and why open vision-language models (via optional user-configured OpenRouter) currently outperform tiny standalone encoders on unfamiliar kitchens.</li><li><strong>Watch PPG gives heart rate, not ECG-grade HRV:</strong> Recomputing beat-to-beat variability from a raw Galaxy Watch PPG signal did not match a chest ECG. Meanwhile, atrial fibrillation could be detected cleanly from stroke-survivor watch PPG with a simple method, and Oxford&#39;s open wrist sleep model worked reliably only after refitting on 100 sleep-clinic nights (as published, it scored no better than chance for one person in nine).</li><li><strong>130-entry open-health survey:</strong> We manually inspected 130 published phone/watch health models and datasets and verified their Hugging Face and GitHub availability by script on 26 December: of 98 models, only 40 actually ship downloadable weights, only 9 ship an ONNX graph runnable on a phone, and only 9 were usable as released.</li></ul>
+<div class="post-note"><strong>Note:</strong> Every model card in our Hugging Face collection explicitly states both what the model can do and where it fails. None of these research models are clinical or diagnostic instruments.</div>
+</section>
+<section class="post-section" id="where-to-use">
+<h2>Where to try the models right now</h2>
+<p>Browse all 17 public models in the <a href="https://huggingface.co/collections/GlucoseDao/glucosuite-models-that-run-on-the-phone-or-watch" target="_blank" rel="noopener noreferrer">GlucoSuite on-device Hugging Face collection</a>, which GlucoPhone&#39;s built-in model library reads directly. You can also test our two face-age ONNX models in your browser right now with zero install and zero image uploads at <a href="https://huggingface.co/spaces/GlucoseDao/face-age-web" target="_blank" rel="noopener noreferrer">huggingface.co/spaces/GlucoseDao/face-age-web</a>.</p>
+</section>
+
+    <div class="post-repos">
+      <h3>Repositories, models &amp; links</h3>
+      <ul>
+        <li><a href="https://huggingface.co/collections/GlucoseDao/glucosuite-models-that-run-on-the-phone-or-watch" target="_blank" rel="noopener noreferrer">Hugging Face · GlucoSuite on-device model collection ↗</a></li>
+<li><a href="https://huggingface.co/spaces/GlucoseDao/face-age-web" target="_blank" rel="noopener noreferrer">Browser demo · Face Age Web (100% client-side) ↗</a></li>
+<li><a href="https://huggingface.co/datasets/GlucoseDao/ppg-windows" target="_blank" rel="noopener noreferrer">Hugging Face · GlucoseDao/ppg-windows dataset ↗</a></li>
+<li><a href="https://github.com/GlucoseDAO/glucosuite-ml" target="_blank" rel="noopener noreferrer">GitHub · GlucoseDAO/glucosuite-ml ↗</a></li>
+      </ul>
+    </div>
+
+    <div class="post-actions">
+      <a class="button red" href="https://huggingface.co/collections/GlucoseDao/glucosuite-models-that-run-on-the-phone-or-watch" target="_blank" rel="noopener noreferrer">Browse on-device models <span>↗</span></a>
+      <a class="button outline" href="https://huggingface.co/spaces/GlucoseDao/face-age-web" target="_blank" rel="noopener noreferrer">Try Face Age in browser <span>↗</span></a>
+    </div>
+
+    <p class="post-colophon">Milestone dated <time datetime="2026-12-20">20 December 2026</time> · Published <time datetime="2026-12-31">31 December 2026</time> by the GlucoseDAO team.</p>
+  </div>
+
+  <aside class="subscribe-box" id="subscribe" aria-labelledby="subscribe-title">
+  <div>
+    <h2 id="subscribe-title"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.6" fill="currentColor"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg> Follow GlucoseDAO updates</h2>
+    <p>Subscribe to our RSS feed in any reader, follow in Feedly, or get email digests via Blogtrottr — no account or tracking required.</p>
+    <div class="subscribe-actions">
+      <a class="primary" href="/blog/feed.xml">RSS feed (XML)</a>
+      <a href="https://feedly.com/i/subscription/feed/https%3A%2F%2Fglucosedao.github.io%2Fblog%2Ffeed.xml" target="_blank" rel="noopener noreferrer">Follow on Feedly ↗</a>
+      <a href="https://blogtrottr.com/" target="_blank" rel="noopener noreferrer">Subscribe by email ↗</a>
+    </div>
+  </div>
+  <div class="feed-url-box">
+    <label for="rss-url-code">Copy RSS feed URL</label>
+    <div class="feed-url-row">
+      <code id="rss-url-code">https://glucosedao.github.io/blog/feed.xml</code>
+      <button type="button" class="copy-btn" data-copy-text="https://glucosedao.github.io/blog/feed.xml">Copy</button>
+    </div>
+  </div>
+</aside>
+
+  <nav class="post-nav" aria-label="More posts">
+    <a href="/blog/from-glucose-to-genomes-kronlstm-and-krongenome/"><span>← Earlier milestone · 8 December 2026</span><strong>From glucose to genomes: 18.0% MARD with streaming KronLSTM, upstream PRs, and the KronGenome spin-off</strong></a>
+    <a class="nav-next" href="/blog/glucowatch-v0152-citizen-trials-and-interim-sugar-sugar/"><span>Next milestone · 27 December 2026 →</span><strong>52 releases of GlucoWatch Suite, distributed citizen trials, and interim Sugar-Sugar results</strong></a>
+  </nav>
+</article></main>
+<footer class="wrap"><div><a class="brand" href="/"><img src="/assets/glucose.jpeg" alt="" width="36" height="36">Glucose<span>DAO</span></a><p>Open science for glucose prediction.</p></div><div><a href="/blog/">Blog</a><a href="/blog/feed.xml">RSS</a><a href="https://github.com/GlucoseDAO/" target="_blank" rel="noopener">GitHub ↗</a><a href="https://sugar-sugar.study/" target="_blank" rel="noopener">Sugar Sugar ↗</a><a href="https://github.com/GlucoseDAO/glucowatch" target="_blank" rel="noopener">GlucoWatch ↗</a><a href="https://t.me/+yAejJ0xyucExMzg0" target="_blank" rel="noopener">Telegram ↗</a><a href="https://www.youtube.com/@GlucoseDao" target="_blank" rel="noopener">YouTube ↗</a><p>© 2026 GlucoseDAO</p></div></footer>
+<script>
+(function(){
+  const menu=document.querySelector('.menu'),nav=document.querySelector('nav');
+  if(menu&&nav){
+    menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');nav.classList.toggle('open',open)});
+    nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')}));
+  }
+  document.querySelectorAll('[data-copy-text]').forEach(btn=>{
+    btn.addEventListener('click',async()=>{
+      try{await navigator.clipboard.writeText(btn.getAttribute('data-copy-text')||window.location.href);const old=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>{btn.textContent=old},1800);}catch(e){}
+    });
+  });
+  const pills=document.querySelectorAll('[data-filter]');
+  const cards=document.querySelectorAll('[data-group]');
+  const countEl=document.getElementById('archive-count');
+  if(pills.length&&cards.length){
+    pills.forEach(p=>p.addEventListener('click',()=>{
+      const f=p.getAttribute('data-filter');
+      pills.forEach(x=>{x.classList.toggle('active',x===p);x.setAttribute('aria-pressed',String(x===p))});
+      let shown=0;
+      cards.forEach(c=>{const ok=f==='all'||c.getAttribute('data-group')===f;c.hidden=!ok;if(ok)shown++});
+      if(countEl)countEl.textContent=shown+(shown===1?' post':' posts');
+    }));
+  }
+})();
+</script>
+</body></html>
