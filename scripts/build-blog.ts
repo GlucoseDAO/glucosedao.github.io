@@ -23,6 +23,7 @@ type Section = {
   code?: CodeBlock;
   figure?: Figure;
   note?: string;
+  action?: RepoLink;
 };
 type RepoLink = { label: string; href: string };
 type Post = {
@@ -32,6 +33,8 @@ type Post = {
   topic: string;
   title: string;
   lead: string;
+  showToc?: boolean;
+  showActions?: boolean;
   image: string;
   ogImage?: string;
   width: number;
@@ -264,17 +267,22 @@ ${headerHtml(true)}
 <main id="main">${opts.body}</main>
 ${footerHtml()}
 ${blogClientScript}
-</body></html>`;
+</body></html>`.replace(/^[ \t]+$/gm, "");
 }
 
 function renderSection(section: Section): string {
   const parts: string[] = [];
   parts.push(`<section class="post-section" id="${esc(section.id)}">`);
-  parts.push(`<h2>${esc(section.heading)}</h2>`);
+  if (section.heading) parts.push(`<h2>${esc(section.heading)}</h2>`);
   if (section.paragraphs) {
     for (const p of section.paragraphs) {
       parts.push(`<p>${renderInline(p)}</p>`);
     }
+  }
+  if (section.action) {
+    const action = section.action;
+    const ext = /^https?:\/\//.test(action.href) ? ' target="_blank" rel="noopener noreferrer"' : "";
+    parts.push(`<div class="post-inline-action"><a class="button red" href="${esc(action.href)}"${ext}>${esc(action.label)}</a></div>`);
   }
   if (section.bullets && section.bullets.length > 0) {
     parts.push(`<ul>${section.bullets.map((b) => `<li>${renderInline(b)}</li>`).join("")}</ul>`);
@@ -448,7 +456,7 @@ posts.forEach((post, idx) => {
     <h1>${esc(post.title)}</h1>
     <p class="post-lead">${esc(post.lead)}</p>
     ${
-      post.sections.length > 1
+      post.showToc !== false && post.sections.length > 1
         ? `<nav class="post-toc" aria-label="In this post"><span>In this post</span>${post.sections
             .map((s) => `<a href="#${esc(s.id)}">${esc(s.heading)}</a>`)
             .join("")}</nav>`
@@ -485,10 +493,14 @@ posts.forEach((post, idx) => {
         : ""
     }
 
-    <div class="post-actions">
+    ${
+      post.showActions !== false
+        ? `<div class="post-actions">
       <a class="button red" href="${esc(post.href)}"${actionExt}>${esc(post.action)} <span>↗</span></a>
       <a class="button outline" href="${esc(post.source)}"${sourceExt}>${esc(post.sourceLabel)} <span>↗</span></a>
-    </div>
+    </div>`
+        : ""
+    }
 
     <p class="post-colophon">Milestone dated <time datetime="${esc(post.date)}">${esc(
     displayDate(post.date),

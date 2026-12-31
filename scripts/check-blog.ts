@@ -25,6 +25,17 @@ function walkHtml(dir: string): string[] {
   return out;
 }
 
+// Keep unpublished Sugar-Sugar outputs and their dashboard out of deployable files.
+const restrictedStudyMaterial = /data\.sugar-sugar\.study|sugar-sugar-results|interim-sugar-sugar/i;
+for (const file of [join(ROOT, "src", "blog", "posts.json"), ...walkFiles(SITE_DIR)]) {
+  if (restrictedStudyMaterial.test(file)) {
+    errors.push(`Unpublished study asset or page remains: ${file}`);
+  }
+  if (/\.(?:html?|xml|json|md|txt|js|css|svg)$/i.test(file) && restrictedStudyMaterial.test(readFileSync(file, "utf8"))) {
+    errors.push(`Unpublished study material referenced in ${file}`);
+  }
+}
+
 // 1. Ensure zero PNGs in site/assets/blog and check sizes
 function walkFiles(dir: string): string[] {
   const out: string[] = [];
@@ -79,9 +90,9 @@ for (const htmlFile of htmlFiles) {
 }
 
 // 3. Verify New Year post links to every earlier post
-const nyHtml = readFileSync(join(SITE_DIR, "blog", "2026-in-review-and-2027-resolutions", "index.html"), "utf8");
+const nyHtml = readFileSync(join(SITE_DIR, "blog", "2026-in-review", "index.html"), "utf8");
 for (const p of POSTS) {
-  if (p.slug === "2026-in-review-and-2027-resolutions") continue;
+  if (p.slug === "2026-in-review") continue;
   if (!nyHtml.includes(`/blog/${p.slug}/`)) {
     errors.push(`New Year post does not reference earlier post /blog/${p.slug}/`);
   }
