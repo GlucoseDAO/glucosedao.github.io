@@ -99,7 +99,7 @@
           "**Bring physiological what-if forecasting into GlucoWatch Suite:** Today GlucoPhone runs local glucose forecasts and meal logging, while interactive meal and insulin what-if queries are our next in-app release milestone beside the watch's light forecaster.",
           "**Close the unlogged-meal gap in `glucose_synthetic`:** Real MetaboNet records leave roughly 46% of meals unlogged (and Livia's pump months about 71%), while our current simulated people leave only ~22% unlogged. Matching real logging habits and retraining is our next simulator milestone.",
           "**Prepare two manuscripts for *Diabetes Technology & Therapeutics*:** Turning our four accepted ATTD 2027 abstracts into full papers, one on logging habits versus physiology and one on the Sugar-Sugar human benchmark.",
-          "**Expand device support beyond Android and Wear OS:** Move our experimental Garmin watch companion from simulator to real wrist hardware, begin iOS support, and keep making on-device health models swappable."
+          "**Expand beyond CGM into physiology studies and partner pilots:** GlucoWatch Suite already supports nightly HRV, minute-by-minute heart rate, workouts, and portable QR-invitation trials with scheduled short ratings and consent forms, where a glucose sensor is completely optional. In 2027 we are moving our experimental Garmin companion to real wrist hardware, starting iOS support, adding direct sleep reads, and seeking **research partners, longevity/wellness clinics, and wearable or sensor makers** to run pilots on top of our open core."
         ]
       },
       {
@@ -108,7 +108,7 @@
         "paragraphs": [
           "**1. Help us finish Sugar-Sugar (halfway there: 153 of 320 eligible players):** Spend 15–20 minutes in your browser viewing real CGM traces, drawing the hidden next hour, and comparing your curve with ground truth and AI models. Open to all adults 18+, and **we especially need people living with diabetes and CGM experience** (you can also play on your own sensor data). Please play and pass the link on to diabetes groups, friends, or clinics: [Play Sugar-Sugar](https://sugar-sugar.study/).",
           "**2. Try or contribute to GlucoWatch Suite:** Test the offline demo mode or connect your own sensor via [our install guide](/#install), browse our open checkpoints on [Hugging Face](https://huggingface.co/GlucoseDao), or open an issue on [GitHub](https://github.com/GlucoseDAO/glucowatch).",
-          "**3. Talk with the team:** Meet us in Brussels at FOSDEM or in Paris at ATTD, or join the [GlucoseDAO Telegram group](https://t.me/+yAejJ0xyucExMzg0) to discuss clinical pilots, prospective model testing, or open-source collaboration."
+          "**3. Partner with us in 2027:** We are actively looking for research groups (physiology, sleep, productivity, or citizen-science trials), longevity and wellness clinics, and CGM or wearable companies interested in prospective model testing or customized pilots built on GlucoWatch Suite's open core. Meet us in Brussels at FOSDEM or in Paris at ATTD, or reach out in the [GlucoseDAO Telegram group](https://t.me/+yAejJ0xyucExMzg0)."
         ]
       }
     ],
@@ -148,7 +148,8 @@
         "bullets": [
           "**Portable trial files & QR invitations:** Anyone can write a trial file containing the questions, schedule, and consent text, and share it via link or QR code. Solo trials run 100% locally on the phone and never touch a network.",
           "**Strict participant privacy:** In a shared study, numeric ratings and trial guesses go directly to the study team's own server under a pseudonymous participant number (never a name, and never through a GlucoseDAO server). Free-text written notes stay strictly on the participant's phone.",
-          "**Beyond glucose:** GlucoPhone now displays nightly Heart Rate Variability (RMSSD beside the person's 14-day usual range from Health Connect or a Samsung Galaxy Watch), minute-by-minute heart rate, and sleep times imported from Samsung Health — making physiology studies possible even for participants without a CGM.",
+          "**Beyond CGM (no glucose sensor required):** GlucoPhone now displays nightly Heart Rate Variability (RMSSD beside a 14-day usual range from Health Connect or a Samsung Galaxy Watch), minute-by-minute heart rate, and sleep times from a Samsung Health export. A glucose sensor stays completely optional, and the next build (already emulator-tested) streams watch heart rate to shared trials without any glucose source connected — opening the suite to general physiology, sleep, and workplace-productivity studies.",
+          "**Research-ready study outputs & partner pilots:** Each shared trial records participant consent before anything is sent, gives the study team a live completion table alongside one results file ready for spreadsheets, Python, or R, and pairs cleanly with future short evidence-based recommendations from our SUPRHA knowledge base. We are actively looking for research groups, clinics, and wearable partners interested in piloting studies on this open core.",
           "**Experimental Garmin watch companion:** Built on our open Bluetooth relay specification, an early Garmin Connect IQ watch app already displays glucose readings in Garmin's simulator as we prepare real-watch testing."
         ]
       },
